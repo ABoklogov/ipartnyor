@@ -34,7 +34,7 @@ import {
   ROUTE_DOCUMENTS,
   ROUTE_PDF_FIXER,
   ROUTE_STORAGE,
-} from '@/shared/config/routes'
+} from '@/shared/config'
 
 const route = useRoute()
 

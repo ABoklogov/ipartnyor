@@ -4,102 +4,53 @@
     novalidate
     @submit="onSubmit"
   >
-    <h1 class="auth-form__title">
-      Создание учётной записи
-    </h1>
-
     <div class="auth-form__fields">
-      <div class="auth-form__field">
-        <label
-          class="sr-only"
-          for="register-name"
-        >Имя</label>
-        <InputText
-          id="register-name"
-          v-model="name"
-          v-bind="nameProps"
-          type="text"
-          name="name"
-          autocomplete="name"
-          placeholder="Имя"
-          :invalid="Boolean(errors.name)"
-          fluid
-        />
-        <small
-          v-if="errors.name"
-          class="auth-form__error"
-          role="alert"
-        >{{ errors.name }}</small>
-      </div>
+      <FormField
+        id="register-name"
+        v-model="name"
+        v-bind="nameProps"
+        name="name"
+        label="Имя"
+        autocomplete="name"
+        placeholder="Имя"
+        :error="errors.name"
+      />
 
-      <div class="auth-form__field">
-        <label
-          class="sr-only"
-          for="register-email"
-        >Электронная почта</label>
-        <InputText
-          id="register-email"
-          v-model="email"
-          v-bind="emailProps"
-          type="email"
-          name="email"
-          autocomplete="email"
-          placeholder="Электронная почта"
-          :invalid="Boolean(errors.email)"
-          fluid
-        />
-        <small
-          v-if="errors.email"
-          class="auth-form__error"
-          role="alert"
-        >{{ errors.email }}</small>
-      </div>
+      <FormField
+        id="register-email"
+        v-model="email"
+        v-bind="emailProps"
+        name="email"
+        label="Электронная почта"
+        type="email"
+        autocomplete="email"
+        placeholder="Электронная почта"
+        :error="errors.email"
+      />
 
-      <div class="auth-form__field">
-        <label
-          class="sr-only"
-          for="register-password"
-        >Пароль</label>
-        <InputText
-          id="register-password"
-          v-model="password"
-          v-bind="passwordProps"
-          type="password"
-          name="password"
-          autocomplete="new-password"
-          placeholder="Пароль"
-          :invalid="Boolean(errors.password)"
-          fluid
-        />
-        <small
-          v-if="errors.password"
-          class="auth-form__error"
-          role="alert"
-        >{{ errors.password }}</small>
-      </div>
+      <FormField
+        id="register-password"
+        v-model="password"
+        v-bind="passwordProps"
+        name="password"
+        label="Пароль"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Пароль"
+        :error="errors.password"
+      />
 
-      <div class="auth-form__field">
-        <label
-          class="sr-only"
-          for="register-confirm-password"
-        >Повторите пароль</label>
-        <InputText
-          id="register-confirm-password"
-          v-model="confirmPassword"
-          v-bind="confirmPasswordProps"
-          type="password"
-          name="confirmPassword"
-          autocomplete="new-password"
-          placeholder="Повторите пароль"
-          :invalid="Boolean(errors.confirmPassword)"
-          fluid
-        />
-        <small
-          v-if="errors.confirmPassword"
-          class="auth-form__error"
-          role="alert"
-        >{{ errors.confirmPassword }}</small>
-      </div>
+      <FormField
+        id="register-confirm-password"
+        v-model="confirmPassword"
+        v-bind="confirmPasswordProps"
+        name="confirmPassword"
+        label="Повторите пароль"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Повторите пароль"
+        :error="errors.confirmPassword"
+      />
 
       <Button
         class="auth-form__submit"
@@ -111,17 +62,6 @@
         fluid
       />
     </div>
-
-    <div class="auth-form__footer">
-      Уже есть аккаунт?
-      <Button
-        as="router-link"
-        :to="{ name: 'login' }"
-        class="auth-form__link"
-        link
-        label="Войти"
-      />
-    </div>
   </form>
 </template>
 
@@ -129,8 +69,8 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import Button from 'primevue/button'
-import InputText from 'primevue/inputtext'
 import { useRouter } from 'vue-router'
+import { FormField } from '@/shared/ui'
 import { signUp } from '../model/auth'
 import { registerSchema, type RegisterFormValues } from '../model/schemas'
 
@@ -161,7 +101,7 @@ const onSubmit = handleSubmit((values) => {
 @use './auth-form' as form;
 
 .auth-form {
-  @include form.auth-form($fields-gap: 0.9rem, $submit-margin-top: 2.8rem);
+  @include form.auth-form($fields-gap: 1.15rem, $submit-margin-top: 2.8rem);
 }
 
 .auth-form__submit {
@@ -178,7 +118,4 @@ const onSubmit = handleSubmit((values) => {
   }
 }
 
-.sr-only {
-  @include form.sr-only;
-}
 </style>

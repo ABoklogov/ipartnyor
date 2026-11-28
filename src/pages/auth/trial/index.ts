@@ -1,0 +1,1 @@
+export { default as TrialPage } from './ui/TrialPage.vue'

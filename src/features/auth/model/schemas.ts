@@ -37,5 +37,23 @@ export const registerSchema = z
     path: ['confirmPassword'],
   })
 
+/** Демо-доступ: email. */
+export const trialSchema = z.object({
+  email: z
+    .string({ required_error: 'Введите email' })
+    .trim()
+    .min(1, 'Укажите электронную почту')
+    .email('Некорректный адрес электронной почты'),
+})
+
+/** Вход по коду доступа: код. */
+export const demoLoginSchema = z.object({
+  code: z
+    .string({ required_error: 'Введите код доступа' })
+    .min(1, 'Введите код доступа'),
+})
+
 export type LoginFormValues = z.infer<typeof loginSchema>
 export type RegisterFormValues = z.infer<typeof registerSchema>
+export type TrialFormValues = z.infer<typeof trialSchema>
+export type DemoLoginFormValues = z.infer<typeof demoLoginSchema>

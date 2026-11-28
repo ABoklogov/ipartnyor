@@ -3,6 +3,8 @@
 // ============================
 export const ROUTE_LOGIN = 'login'
 export const ROUTE_REGISTER = 'register'
+export const ROUTE_TRIAL = 'trial'
+export const ROUTE_DEMO_LOGIN = 'demo-login'
 export const ROUTE_CHAT = 'chat'
 export const ROUTE_INVOICES = 'invoices'
 export const ROUTE_DOCUMENTS = 'documents'
@@ -15,6 +17,8 @@ export const ROUTE_NOT_FOUND = 'not-found'
 // ============================
 export const PATH_LOGIN = '/login'
 export const PATH_REGISTER = '/register'
+export const PATH_TRIAL = '/trial'
+export const PATH_DEMO_LOGIN = '/demo-login'
 export const PATH_CHAT = '/'
 export const PATH_INVOICES = '/invoices'
 export const PATH_DOCUMENTS = '/documents'

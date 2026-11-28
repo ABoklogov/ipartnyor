@@ -1,5 +1,10 @@
 // Общие стили форм авторизации.
 // Тема PrimeVue-компонентов задаётся через CSS-токены на корне формы.
+//
+// $fields-gap и $submit-margin-top действуют только там, где миксин применён
+// к самому элементу формы (features/auth/ui/*Form.vue): gap — для
+// `.auth-form__fields`, margin-top — для `.auth-form__submit`.
+// На страницах миксин нужен только ради токенов (ссылки в AuthFooter).
 
 @mixin auth-form($fields-gap: 1rem, $submit-margin-top: 3rem) {
   // InputText
@@ -35,31 +40,10 @@
   display: flex;
   flex-direction: column;
 
-  &__title {
-    margin: 0 0 2rem;
-    color: var(--color-text-01);
-    font-size: clamp(1.35rem, 2vw, 1.65rem);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    text-align: center;
-  }
-
   &__fields {
     display: flex;
     flex-direction: column;
     gap: $fields-gap;
-  }
-
-  &__field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  &__error {
-    color: var(--color-negative-text);
-    font-size: 0.8rem;
-    line-height: 1.35;
   }
 
   &__submit {
@@ -69,30 +53,4 @@
     min-height: 3.2rem;
     margin-top: $submit-margin-top;
   }
-
-  &__footer {
-    margin-top: 1.7rem;
-    color: var(--color-text-02);
-    font-size: 0.9rem;
-    text-align: center;
-  }
-
-  &__link {
-    --p-button-padding-x: 0;
-    --p-button-padding-y: 0;
-
-    font-size: inherit;
-    font-weight: 400;
-    text-decoration: none;
-  }
-}
-
-@mixin sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
 }

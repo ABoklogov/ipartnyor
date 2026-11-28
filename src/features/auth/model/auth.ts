@@ -1,4 +1,4 @@
-import type { LoginFormValues, RegisterFormValues } from './schemas'
+import type { LoginFormValues, RegisterFormValues, TrialFormValues, DemoLoginFormValues } from './schemas'
 import { useAuthStore } from '@/entities/auth'
 import { useProfileStore } from '@/entities/profile'
 
@@ -11,6 +11,14 @@ export function signIn(values: LoginFormValues) {
 export function signUp(values: RegisterFormValues) {
   useAuthStore().setToken('demo-token')
   useProfileStore().set(values.name, values.email)
+}
+
+export function requestTrial(_values: TrialFormValues) {
+  // TODO: POST /api/request-trial
+}
+
+export function demoLogin(_values: DemoLoginFormValues) {
+  // TODO: POST /api/demo-login
 }
 
 export function signOut() {

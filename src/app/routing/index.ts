@@ -3,6 +3,8 @@ import { requireAuth, redirectIfAuth } from './auth-guard'
 import {
   ROUTE_LOGIN,
   ROUTE_REGISTER,
+  ROUTE_TRIAL,
+  ROUTE_DEMO_LOGIN,
   ROUTE_CHAT,
   ROUTE_INVOICES,
   ROUTE_DOCUMENTS,
@@ -11,11 +13,13 @@ import {
   ROUTE_NOT_FOUND,
   PATH_LOGIN,
   PATH_REGISTER,
+  PATH_TRIAL,
+  PATH_DEMO_LOGIN,
   PATH_INVOICES,
   PATH_DOCUMENTS,
   PATH_PDF_FIXER,
   PATH_STORAGE,
-} from '@/shared/config/routes'
+} from '@/shared/config'
 
 /**
  * Публичные маршруты (доступны без авторизации)
@@ -31,6 +35,18 @@ const publicRoutes = [
     path: PATH_REGISTER,
     name: ROUTE_REGISTER,
     component: () => import('@/pages/auth/register/ui/RegisterPage.vue'),
+    beforeEnter: [redirectIfAuth],
+  },
+  {
+    path: PATH_TRIAL,
+    name: ROUTE_TRIAL,
+    component: () => import('@/pages/auth/trial/ui/TrialPage.vue'),
+    beforeEnter: [redirectIfAuth],
+  },
+  {
+    path: PATH_DEMO_LOGIN,
+    name: ROUTE_DEMO_LOGIN,
+    component: () => import('@/pages/auth/demo-login/ui/DemoLoginPage.vue'),
     beforeEnter: [redirectIfAuth],
   },
 ]

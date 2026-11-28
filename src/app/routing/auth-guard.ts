@@ -1,5 +1,5 @@
 import type { NavigationGuardReturn, RouteLocationNormalized } from 'vue-router'
-import { PATH_LOGIN, PATH_CHAT } from '@/shared/config/routes'
+import { PATH_LOGIN, PATH_CHAT } from '@/shared/config'
 import { useAuthStore } from '@/entities/auth'
 
 /**

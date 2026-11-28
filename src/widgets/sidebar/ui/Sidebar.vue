@@ -74,7 +74,7 @@ import {
   ICON_DOCUMENTS,
   ICON_PDF_FIXER,
   ICON_STORAGE,
-} from '@/shared/config/routes'
+} from '@/shared/config'
 import type { NavItem } from '../types'
 import { isActive, handleLogout } from '../lib'
 
