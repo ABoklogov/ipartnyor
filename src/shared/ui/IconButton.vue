@@ -7,6 +7,7 @@
     rounded
     :icon="icon"
     :aria-label="label"
+    :style="{ '--icon-button-hover-color': hoverColor }"
   />
 </template>
 
@@ -17,12 +18,19 @@ defineOptions({
   inheritAttrs: false,
 })
 
-defineProps<{
-  /** Класс иконки PrimeIcons, например `pi pi-eye`. */
-  icon: string
-  /** Доступное имя: у кнопки нет текста, поэтому `aria-label` обязателен. */
-  label: string
-}>()
+withDefaults(
+  defineProps<{
+    /** Класс иконки PrimeIcons, например `pi pi-eye`. */
+    icon: string
+    /** Доступное имя: у кнопки нет текста, поэтому `aria-label` обязателен. */
+    label: string
+    /** Цвет иконки при наведении. */
+    hoverColor?: string
+  }>(),
+  {
+    hoverColor: 'var(--color-primary)',
+  },
+)
 </script>
 
 <style scoped lang="scss">
@@ -58,7 +66,7 @@ defineProps<{
 
   &.p-button.p-button-secondary:hover:not(:disabled) {
     background: transparent;
-    color: var(--color-primary);
+    color: var(--icon-button-hover-color);
   }
 
   /* Фокус как у инпутов — общий миксин. */

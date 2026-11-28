@@ -10,6 +10,7 @@ export {
   useRequestTrialMutation,
   useDemoLoginMutation,
 } from './model/auth'
+export { useLogout } from './model/use-logout'
 export { loginSchema, registerSchema, trialSchema, demoLoginSchema } from './model/schemas'
 export { AUTH_FOOTER_LINKS } from './model/footer-links'
 export type { AuthFooterLink } from './model/footer-links'

@@ -37,7 +37,7 @@
       <a
         class="sidebar__nav-item sidebar__nav-item--logout"
         href="#"
-        @click.prevent="onLogout"
+        @click.prevent="logout"
       >
         <span class="sidebar__nav-indicator" />
         <i class="sidebar__nav-icon pi pi-sign-out" />
@@ -52,10 +52,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { useSidebarStore } from '@/entities/sidebar'
 import {
-  ROUTE_LOGIN,
   ROUTE_CHAT,
   ROUTE_INVOICES,
   ROUTE_DOCUMENTS,
@@ -75,8 +74,7 @@ import {
 import type { NavItem } from '../types'
 import { IconButton } from '@/shared/ui'
 import { isActive } from '../lib'
-import { useSignOutMutation } from '@/features/auth'
-import { startGlobalLoading, stopGlobalLoading } from '@/shared/lib'
+import { useLogout } from '@/features/auth'
 
 const navItems: NavItem[] = [
   { name: ROUTE_CHAT, label: PAGE_CHAT, icon: ICON_CHAT },
@@ -86,10 +84,9 @@ const navItems: NavItem[] = [
   { name: ROUTE_STORAGE, label: PAGE_STORAGE, icon: ICON_STORAGE },
 ]
 
-const router = useRouter()
 const route = useRoute()
 const sidebar = useSidebarStore()
-const { mutateAsync: signOut } = useSignOutMutation()
+const logout = useLogout()
 const isCollapsed = computed(() => sidebar.state.collapsed)
 
 function toggleCollapsed() {
@@ -98,22 +95,6 @@ function toggleCollapsed() {
 
 function active(name: string): boolean {
   return isActive(route.name, name)
-}
-
-async function onLogout() {
-  startGlobalLoading()
-
-  try {
-    try {
-      await signOut()
-    } catch {
-      // Локальное состояние уже очищено в onSettled, поэтому просто уводим на /login.
-    }
-
-    await router.push({ name: ROUTE_LOGIN })
-  } finally {
-    stopGlobalLoading()
-  }
 }
 </script>
 

@@ -25,10 +25,12 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    min-width: 0;
   }
 
   &__center {
     flex: 1;
+    min-width: 0;
     text-align: center;
   }
 
@@ -36,6 +38,17 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    min-width: 0;
+    /* Ограничиваем весь правый блок, а не отдельные элементы внутри. */
+    max-width: 50%;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+
+    &__end {
+      max-width: 55%;
+    }
   }
 }
 </style>

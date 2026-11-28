@@ -1,6 +1,6 @@
 <template>
   <div class="private-layout">
-    <Sidebar />
+    <Sidebar class="private-layout__sidebar" />
     <div class="private-layout__main">
       <AppHeader>
         <template #start>
@@ -8,12 +8,21 @@
         </template>
         <template #end>
           <span class="private-layout__user-name">{{ userName }}</span>
+          <IconButton
+            class="private-layout__logout"
+            icon="pi pi-sign-out"
+            label="Выйти"
+            hover-color="var(--color-negative-text)"
+            @click="logout"
+          />
         </template>
       </AppHeader>
       <main class="private-layout__content">
         <router-view />
       </main>
     </div>
+
+    <MobileTabBar />
   </div>
 </template>
 
@@ -22,8 +31,11 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { Sidebar } from '@/widgets/sidebar'
 import { AppHeader } from '@/widgets/app-header'
+import MobileTabBar from './MobileTabBar.vue'
 import { useProfileStore } from '@/entities/profile'
 import { useAuthStore } from '@/entities/auth'
+import { useLogout } from '@/features/auth'
+import { IconButton } from '@/shared/ui'
 import {
   PAGE_CHAT,
   PAGE_INVOICES,
@@ -55,6 +67,8 @@ const pageTitle = computed(() => {
 const userName = computed(
   () => useProfileStore().userName || useAuthStore().state.user?.email || '',
 )
+
+const logout = useLogout()
 </script>
 
 <style scoped lang="scss">
@@ -78,13 +92,45 @@ const userName = computed(
   }
 
   &__page-title {
+    min-width: 0;
+    overflow: hidden;
     font-size: 1.1rem;
     font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   &__user-name {
-    font-size: 0.9rem;
+    min-width: 0;
+    overflow: hidden;
     color: var(--color-text-02);
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Выход в шапке нужен только там, где сайдбар скрыт. */
+  &__logout {
+    display: none;
+  }
+
+  /* Мобильная версия: сайдбар скрыт, навигация — в нижних табах. */
+  @media (max-width: 768px) {
+    display: block;
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+
+    &__sidebar {
+      display: none;
+    }
+
+    &__content {
+      padding: 1rem 1rem 0;
+    }
+
+    &__logout {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
   }
 }
 </style>
