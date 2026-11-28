@@ -1,6 +1,6 @@
 <template>
   <div class="page-placeholder">
-    <i class="pi pi-file-invoice page-placeholder__icon" />
+    <i class="pi pi-receipt page-placeholder__icon" />
     <h1 class="page-placeholder__title">Счета</h1>
     <p class="page-placeholder__desc">Управление счетами и оплатами.</p>
   </div>

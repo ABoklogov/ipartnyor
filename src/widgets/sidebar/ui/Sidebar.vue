@@ -8,12 +8,10 @@
         v-show="!isCollapsed"
         class="sidebar__brand"
       >ipartnyor</span>
-      <Button
+      <IconButton
         class="sidebar__toggle"
         :icon="isCollapsed ? 'pi pi-angle-right' : 'pi pi-angle-left'"
-        severity="secondary"
-        outlined
-        aria-label="Свернуть / развернуть сайдбар"
+        :label="isCollapsed ? 'Развернуть сайдбар' : 'Свернуть сайдбар'"
         @click="toggleCollapsed"
       />
     </div>
@@ -55,7 +53,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import Button from 'primevue/button'
 import { useSidebarStore } from '@/entities/sidebar'
 import {
   ROUTE_LOGIN,
@@ -76,6 +73,7 @@ import {
   ICON_STORAGE,
 } from '@/shared/config'
 import type { NavItem } from '../types'
+import { IconButton } from '@/shared/ui'
 import { isActive } from '../lib'
 import { useSignOutMutation } from '@/features/auth'
 import { startGlobalLoading, stopGlobalLoading } from '@/shared/lib'
@@ -120,6 +118,8 @@ async function onLogout() {
 </script>
 
 <style scoped lang="scss">
+@use '@/shared/styles/focus' as focus;
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -154,9 +154,6 @@ async function onLogout() {
   }
 
   &__toggle {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.375rem;
     flex-shrink: 0;
 
     :deep(.p-button-icon) {
@@ -182,11 +179,15 @@ async function onLogout() {
     color: var(--color-text-02);
     text-decoration: none;
     font-size: 0.9rem;
-    transition: color 0.2s, background 0.2s;
+    transition: color 0.2s, background 0.2s, box-shadow 0.15s;
 
     &:hover {
       color: var(--color-text-01);
       background: var(--color-secondary-hover);
+    }
+
+    &:focus-visible {
+      @include focus.focus-ring-inset;
     }
 
     &--active {
