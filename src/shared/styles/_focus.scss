@@ -1,0 +1,8 @@
+// Единый стиль фокуса для интерактивных элементов: только мягкое свечение,
+// без outline и без изменения рамки. Значения совпадают с focusRing в
+// app/theme/preset.ts.
+
+@mixin focus-ring {
+  outline: 0 solid transparent;
+  box-shadow: 0 0 0 3px rgb(138 184 46 / 40%);
+}

@@ -1,0 +1,10 @@
+@use '@/shared/styles/focus' as focus;
+
+/*
+ * Единый фокус для кнопок PrimeVue, включая «Войти»/«Зарегистрироваться»:
+ * только свечение, без outline. Класс продублирован, чтобы перебить
+ * focus-стили PrimeVue независимо от порядка подключения CSS.
+ */
+.p-button.p-button:focus-visible {
+  @include focus.focus-ring;
+}

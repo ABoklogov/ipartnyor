@@ -6,6 +6,8 @@
 // `.auth-form__fields`, margin-top — для `.auth-form__submit`.
 // На страницах миксин нужен только ради токенов (ссылки в AuthFooter).
 
+@use './submit-button' as submit;
+
 @mixin auth-form($fields-gap: 1rem, $submit-margin-top: 3rem) {
   // InputText
   --p-inputtext-background: #242328;
@@ -14,7 +16,8 @@
   --p-inputtext-filled-focus-background: #242328;
   --p-inputtext-border-color: rgb(255 255 255 / 6%);
   --p-inputtext-hover-border-color: var(--color-primary);
-  --p-inputtext-focus-border-color: var(--color-focused);
+  // Фокус отличается только свечением (box-shadow), рамка не меняется.
+  --p-inputtext-focus-border-color: rgb(255 255 255 / 6%);
   --p-inputtext-invalid-border-color: var(--color-negative-text);
   --p-inputtext-color: var(--color-text-01);
   --p-inputtext-placeholder-color: #b9b8bd;
@@ -47,10 +50,6 @@
   }
 
   &__submit {
-    --p-button-padding-x: 3rem;
-
-    position: relative;
-    min-height: 3.2rem;
-    margin-top: $submit-margin-top;
+    @include submit.submit-button($submit-margin-top);
   }
 }

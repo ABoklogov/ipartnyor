@@ -9,10 +9,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/app/styles/loader.css" />
     <title>ipartnyor</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div
+        class="app-loader"
+        role="status"
+        aria-label="Загрузка приложения"
+      >
+        <span
+          class="app-loader__spinner"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
+    <noscript>
+      <div class="app-noscript">
+        Для работы приложения нужен JavaScript.
+      </div>
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ import {
   ROUTE_PDF_FIXER,
   ROUTE_STORAGE,
   ROUTE_NOT_FOUND,
+  PATH_CHAT,
   PATH_LOGIN,
   PATH_REGISTER,
   PATH_TRIAL,
@@ -57,7 +58,7 @@ const publicRoutes = [
  */
 const privateRoutes = [
   {
-    path: '/',
+    path: PATH_CHAT,
     component: () => import('@/widgets/private-layout/ui/PrivateLayout.vue'),
     beforeEnter: [requireAuth],
     children: [

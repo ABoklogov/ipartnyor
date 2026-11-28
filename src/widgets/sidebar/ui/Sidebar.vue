@@ -76,7 +76,9 @@ import {
   ICON_STORAGE,
 } from '@/shared/config'
 import type { NavItem } from '../types'
-import { isActive, handleLogout } from '../lib'
+import { isActive } from '../lib'
+import { useSignOutMutation } from '@/features/auth'
+import { startGlobalLoading, stopGlobalLoading } from '@/shared/lib'
 
 const navItems: NavItem[] = [
   { name: ROUTE_CHAT, label: PAGE_CHAT, icon: ICON_CHAT },
@@ -89,6 +91,7 @@ const navItems: NavItem[] = [
 const router = useRouter()
 const route = useRoute()
 const sidebar = useSidebarStore()
+const { mutateAsync: signOut } = useSignOutMutation()
 const isCollapsed = computed(() => sidebar.state.collapsed)
 
 function toggleCollapsed() {
@@ -99,9 +102,20 @@ function active(name: string): boolean {
   return isActive(route.name, name)
 }
 
-function onLogout() {
-  handleLogout()
-  router.push({ name: ROUTE_LOGIN })
+async function onLogout() {
+  startGlobalLoading()
+
+  try {
+    try {
+      await signOut()
+    } catch {
+      // Локальное состояние уже очищено в onSettled, поэтому просто уводим на /login.
+    }
+
+    await router.push({ name: ROUTE_LOGIN })
+  } finally {
+    stopGlobalLoading()
+  }
 }
 </script>
 

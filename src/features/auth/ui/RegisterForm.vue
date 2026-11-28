@@ -6,17 +6,6 @@
   >
     <div class="auth-form__fields">
       <FormField
-        id="register-name"
-        v-model="name"
-        v-bind="nameProps"
-        name="name"
-        label="Имя"
-        autocomplete="name"
-        placeholder="Имя"
-        :error="errors.name"
-      />
-
-      <FormField
         id="register-email"
         v-model="email"
         v-bind="emailProps"
@@ -37,6 +26,7 @@
         type="password"
         autocomplete="new-password"
         placeholder="Пароль"
+        maxlength="72"
         :error="errors.password"
       />
 
@@ -49,6 +39,7 @@
         type="password"
         autocomplete="new-password"
         placeholder="Повторите пароль"
+        maxlength="72"
         :error="errors.confirmPassword"
       />
 
@@ -69,31 +60,49 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import Button from 'primevue/button'
+import { useToast } from 'primevue/usetoast'
 import { useRouter } from 'vue-router'
+import { AuthApiError } from '@/entities/auth'
+import { ROUTE_CHAT } from '@/shared/config'
 import { FormField } from '@/shared/ui'
-import { signUp } from '../model/auth'
+import { useSignUpMutation } from '../model/auth'
 import { registerSchema, type RegisterFormValues } from '../model/schemas'
 
 const router = useRouter()
+const toast = useToast()
+const { mutateAsync: signUp } = useSignUpMutation()
 
-const { handleSubmit, errors, defineField, isSubmitting } = useForm<RegisterFormValues>({
+const { handleSubmit, errors, defineField, isSubmitting, setFieldError } = useForm<RegisterFormValues>({
   validationSchema: toTypedSchema(registerSchema),
   initialValues: {
-    name: '',
     email: '',
     password: '',
     confirmPassword: '',
   },
 })
 
-const [name, nameProps] = defineField('name')
 const [email, emailProps] = defineField('email')
 const [password, passwordProps] = defineField('password')
 const [confirmPassword, confirmPasswordProps] = defineField('confirmPassword')
 
-const onSubmit = handleSubmit((values) => {
-  signUp(values)
-  router.push('/')
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    await signUp(values)
+    await router.push({ name: ROUTE_CHAT })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Попробуйте позже.'
+
+    toast.add({
+      severity: 'error',
+      summary: 'Не удалось создать аккаунт',
+      detail: message,
+      life: 5000,
+    })
+
+    if (error instanceof AuthApiError && error.status === 409) {
+      setFieldError('email', message)
+    }
+  }
 })
 </script>
 
@@ -103,19 +112,4 @@ const onSubmit = handleSubmit((values) => {
 .auth-form {
   @include form.auth-form($fields-gap: 1.15rem, $submit-margin-top: 2.8rem);
 }
-
-.auth-form__submit {
-  :deep(.p-button-root) {
-    position: relative;
-  }
-
-  :deep(.p-button-icon) {
-    position: absolute;
-    right: 1.1rem;
-    top: 50%;
-    font-size: 1.6rem;
-    transform: translateY(-50%);
-  }
-}
-
 </style>

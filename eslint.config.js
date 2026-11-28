@@ -14,6 +14,13 @@ export default tseslint.config(
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Заглушки и проброшенные аргументы помечаем подчёркиванием.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
+      ],
+    },
   },
   {
     files: ['scripts/**/*.mjs', 'tests/**/*.mjs'],

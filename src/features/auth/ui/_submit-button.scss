@@ -1,0 +1,32 @@
+// Стили кнопки отправки форм авторизации (`.auth-form__submit`).
+// Миксин применяется к самому PrimeVue Button, поэтому использует :deep().
+
+@mixin submit-button($margin-top: 3rem) {
+  --p-button-padding-x: 3rem;
+
+  position: relative;
+  min-height: 3.2rem;
+  margin-top: $margin-top;
+
+  /* Стрелка справа: абсолютно позиционируем только обычную иконку. */
+  :deep(.p-button-icon:not(.p-button-loading-icon)) {
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    font-size: 1.6rem;
+    transform: translateY(-50%);
+  }
+
+  /* Загрузка: спиннер по центру кнопки, текст скрыт. */
+  &.p-button-loading :deep(.p-button-label) {
+    visibility: hidden;
+  }
+
+  &.p-button-loading :deep(.p-button-loading-icon) {
+    position: absolute;
+    inset: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: auto;
+  }
+}

@@ -32,8 +32,11 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import Button from 'primevue/button'
+import { useToast } from 'primevue/usetoast'
+import { useRouter } from 'vue-router'
+import { ROUTE_CHAT } from '@/shared/config'
 import { FormField } from '@/shared/ui'
-import { demoLogin } from '../model/auth'
+import { useDemoLoginMutation } from '../model/auth'
 import { demoLoginSchema, type DemoLoginFormValues } from '../model/schemas'
 
 const { handleSubmit, errors, defineField, isSubmitting } = useForm<DemoLoginFormValues>({
@@ -43,8 +46,22 @@ const { handleSubmit, errors, defineField, isSubmitting } = useForm<DemoLoginFor
 
 const [code, codeProps] = defineField('code')
 
-const onSubmit = handleSubmit((values) => {
-  demoLogin(values)
+const router = useRouter()
+const toast = useToast()
+const { mutateAsync: demoLogin } = useDemoLoginMutation()
+
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    await demoLogin(values)
+    await router.push({ name: ROUTE_CHAT })
+  } catch (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'Не удалось войти',
+      detail: error instanceof Error ? error.message : 'Попробуйте позже.',
+      life: 5000,
+    })
+  }
 })
 </script>
 
@@ -54,19 +71,4 @@ const onSubmit = handleSubmit((values) => {
 .auth-form {
   @include form.auth-form($fields-gap: 1.15rem, $submit-margin-top: 2.8rem);
 }
-
-.auth-form__submit {
-  :deep(.p-button-root) {
-    position: relative;
-  }
-
-  :deep(.p-button-icon) {
-    position: absolute;
-    right: 1.1rem;
-    top: 50%;
-    font-size: 1.6rem;
-    transform: translateY(-50%);
-  }
-}
-
 </style>

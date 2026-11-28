@@ -4,18 +4,32 @@
       class="form-field__label"
       :for="id"
     >{{ label }}</label>
-    <InputText
-      :id="id"
-      v-model="model"
-      v-bind="$attrs"
-      :type="type"
-      :autocomplete="autocomplete"
-      :placeholder="placeholder"
-      :invalid="Boolean(error)"
-      :aria-invalid="Boolean(error)"
-      :aria-describedby="error ? `${id}-error` : undefined"
-      fluid
-    />
+    <div class="form-field__control">
+      <InputText
+        :id="id"
+        ref="inputRef"
+        v-model="model"
+        v-bind="$attrs"
+        :type="inputType"
+        :autocomplete="autocomplete"
+        :placeholder="placeholder"
+        :class="{ 'form-field__input--with-toggle': isPassword }"
+        :invalid="Boolean(error)"
+        :aria-invalid="Boolean(error)"
+        :aria-describedby="error ? `${id}-error` : undefined"
+        fluid
+      />
+      <IconButton
+        v-if="isPassword"
+        type="button"
+        class="form-field__toggle"
+        :icon="isRevealed ? 'pi pi-eye-slash' : 'pi pi-eye'"
+        :label="isRevealed ? 'Скрыть пароль' : 'Показать пароль'"
+        :aria-pressed="isRevealed"
+        :aria-controls="id"
+        @click="toggleVisibility"
+      />
+    </div>
     <small
       v-if="error"
       :id="`${id}-error`"
@@ -26,13 +40,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed, nextTick, ref, type ComponentPublicInstance } from 'vue'
 import InputText from 'primevue/inputtext'
+import IconButton from './IconButton.vue'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /** Совпадает с `id` инпута и `for` у label. */
     id: string
@@ -53,6 +69,24 @@ withDefaults(
 )
 
 const model = defineModel<string>({ default: '' })
+
+/** Кнопка «глазик» есть только у паролей. */
+const isPassword = computed(() => props.type === 'password')
+const isRevealed = ref(false)
+const inputType = computed(() => (isPassword.value && isRevealed.value ? 'text' : props.type))
+
+const inputRef = ref<ComponentPublicInstance | null>(null)
+
+function toggleVisibility() {
+  isRevealed.value = !isRevealed.value
+
+  // Возвращаем фокус в поле: после клика по кнопке курсор иначе остаётся на ней.
+  nextTick(() => {
+    const input = inputRef.value?.$el as HTMLInputElement | undefined
+    input?.focus()
+    input?.setSelectionRange(input.value.length, input.value.length)
+  })
+}
 </script>
 
 <style scoped lang="scss">
@@ -70,6 +104,23 @@ const model = defineModel<string>({ default: '' })
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
+}
+
+.form-field__control {
+  position: relative;
+  display: flex;
+
+  /* Позиционирование поверх инпута; вид и ховер — в IconButton. */
+  .form-field__toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    transform: translateY(-50%);
+  }
+}
+
+.form-field__input--with-toggle {
+  padding-right: 2.75rem;
 }
 
 .form-field__error {

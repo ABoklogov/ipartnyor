@@ -89,7 +89,7 @@ const ipartnyorPreset = definePreset(aura, {
         style: 'solid',
         color: 'transparent',
         offset: '0',
-        shadow: '0 0 0 3px rgb(138 184 46 / 22%)',
+        shadow: '0 0 0 3px rgb(138 184 46 / 40%)',
       },
     },
   },

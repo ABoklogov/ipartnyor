@@ -23,6 +23,7 @@ import { useRoute } from 'vue-router'
 import { Sidebar } from '@/widgets/sidebar'
 import { AppHeader } from '@/widgets/app-header'
 import { useProfileStore } from '@/entities/profile'
+import { useAuthStore } from '@/entities/auth'
 import {
   PAGE_CHAT,
   PAGE_INVOICES,
@@ -51,7 +52,9 @@ const pageTitle = computed(() => {
   return name ? pageTitles[name] ?? '' : ''
 })
 
-const userName = computed(() => useProfileStore().userName || '')
+const userName = computed(
+  () => useProfileStore().userName || useAuthStore().state.user?.email || '',
+)
 </script>
 
 <style scoped lang="scss">

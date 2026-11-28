@@ -7,18 +7,12 @@ export const emailSchema = z
   .min(1, 'Укажите электронную почту')
   .email('Некорректный адрес электронной почты')
 
-/** Пароль: любые символы, минимум 6 символов. */
+/** Пароль: любые символы, 6–72 символа (72 — ограничение bcrypt на бэкенде). */
 export const passwordSchema = z
   .string()
   .min(1, 'Укажите пароль')
   .min(6, 'Пароль должен содержать минимум 6 символов')
-
-/** Имя: минимум 2 символа. */
-export const nameSchema = z
-  .string()
-  .trim()
-  .min(1, 'Укажите имя')
-  .min(2, 'Имя должно содержать минимум 2 символа')
+  .max(72, 'Пароль должен содержать не более 72 символов')
 
 export const loginSchema = z.object({
   email: emailSchema,
@@ -27,7 +21,6 @@ export const loginSchema = z.object({
 
 export const registerSchema = z
   .object({
-    name: nameSchema,
     email: emailSchema,
     password: passwordSchema,
     confirmPassword: z.string().min(1, 'Повторите пароль'),

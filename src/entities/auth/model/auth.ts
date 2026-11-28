@@ -1,23 +1,23 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import type { AuthState } from '../types'
+import type { AuthState, AuthUser } from '../types'
 
 export const useAuthStore = defineStore('auth', () => {
   const state = ref<AuthState>({
-    token: null,
+    user: null,
   })
 
-  const isAuthenticated = computed(() => state.value.token !== null)
+  const isAuthenticated = computed(() => Boolean(state.value.user))
 
-  function setToken(token: string) {
-    state.value.token = token
+  function setUser(user: AuthUser) {
+    state.value.user = user
   }
 
   function clear() {
-    state.value.token = null
+    state.value.user = null
   }
 
-  return { state, isAuthenticated, setToken, clear }
+  return { state, isAuthenticated, setUser, clear }
 }, {
   persist: {
     pick: ['state'],

@@ -34,8 +34,9 @@
 import { useForm } from 'vee-validate'
 import { toTypedSchema } from '@vee-validate/zod'
 import Button from 'primevue/button'
+import { useToast } from 'primevue/usetoast'
 import { FormField } from '@/shared/ui'
-import { requestTrial } from '../model/auth'
+import { useRequestTrialMutation } from '../model/auth'
 import { trialSchema, type TrialFormValues } from '../model/schemas'
 
 const { handleSubmit, errors, defineField, isSubmitting } = useForm<TrialFormValues>({
@@ -45,8 +46,27 @@ const { handleSubmit, errors, defineField, isSubmitting } = useForm<TrialFormVal
 
 const [email, emailProps] = defineField('email')
 
-const onSubmit = handleSubmit((values) => {
-  requestTrial(values)
+const toast = useToast()
+const { mutateAsync: requestTrial } = useRequestTrialMutation()
+
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    const result = await requestTrial(values)
+
+    toast.add({
+      severity: 'success',
+      summary: 'Письмо отправлено',
+      detail: result.message || `Ссылка на демо-доступ отправлена на ${values.email}.`,
+      life: 8000,
+    })
+  } catch (error) {
+    toast.add({
+      severity: 'error',
+      summary: 'Не удалось получить доступ',
+      detail: error instanceof Error ? error.message : 'Попробуйте позже.',
+      life: 5000,
+    })
+  }
 })
 </script>
 
@@ -56,19 +76,4 @@ const onSubmit = handleSubmit((values) => {
 .auth-form {
   @include form.auth-form($fields-gap: 1.15rem, $submit-margin-top: 2.8rem);
 }
-
-.auth-form__submit {
-  :deep(.p-button-root) {
-    position: relative;
-  }
-
-  :deep(.p-button-icon) {
-    position: absolute;
-    right: 1.1rem;
-    top: 50%;
-    font-size: 1.6rem;
-    transform: translateY(-50%);
-  }
-}
-
 </style>

@@ -31,6 +31,7 @@ const visibleLinks = computed(() =>
 </script>
 
 <style scoped lang="scss">
+@use '@/shared/styles/focus' as focus;
 @use './auth-form' as form;
 
 .auth-form__footer {
@@ -50,5 +51,9 @@ const visibleLinks = computed(() =>
   font-size: inherit;
   font-weight: 400;
   text-decoration: none;
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
 }
 </style>
