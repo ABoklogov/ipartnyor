@@ -1,0 +1,7 @@
+export { default as ChatWindow } from './ui/ChatWindow.vue'
+export { default as ChatComposer } from './ui/ChatComposer.vue'
+export { useChatMutation } from './model/use-chat'
+export { useChatDialog } from './model/use-chat-dialog'
+export { serializeDialog } from './model/serialize-dialog'
+export type { DialogFile } from './model/serialize-dialog'
+export type { ChatMessage } from './model/types'

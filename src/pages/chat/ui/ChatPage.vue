@@ -1,36 +1,101 @@
 <template>
-  <div class="page-placeholder">
-    <i class="pi pi-comments page-placeholder__icon" />
-    <h1 class="page-placeholder__title">Чат</h1>
-    <p class="page-placeholder__desc">Раздел чата с поддержкой.</p>
-  </div>
+  <PageContainer fill>
+    <div class="chat-page">
+      <div class="chat-page__toolbar">
+        <Button
+          class="chat-page__action chat-page__action--outlined"
+          label="Новый диалог"
+          aria-label="Новый диалог"
+          icon="pi pi-plus"
+          severity="secondary"
+          outlined
+          :disabled="!messages.length"
+          @click="reset"
+        />
+        <Button
+          class="chat-page__action chat-page__action--primary"
+          label="Сохранить диалог"
+          aria-label="Сохранить диалог"
+          icon="pi pi-download"
+          :disabled="!canSave"
+          @click="save"
+        />
+      </div>
+
+      <ChatWindow
+        class="chat-page__window"
+        :messages="messages"
+        :is-pending="isPending"
+      />
+
+      <ChatComposer
+        :disabled="isPending"
+        @send="send"
+      />
+    </div>
+  </PageContainer>
 </template>
 
+<script setup lang="ts">
+import Button from 'primevue/button'
+import { ChatComposer, ChatWindow, useChatDialog } from '@/features/chat'
+import { PageContainer } from '@/shared/ui'
+
+const { messages, isPending, canSave, send, save, reset } = useChatDialog()
+</script>
+
 <style scoped lang="scss">
-.page-placeholder {
+@use '@/shared/styles/button' as button;
+
+.chat-page {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-  text-align: center;
+  height: 100%;
+  min-height: 0;
+}
 
-  &__icon {
-    font-size: 3rem;
-    color: var(--color-primary);
-    margin-bottom: 1rem;
-  }
+.chat-page__toolbar {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+}
 
-  &__title {
-    margin: 0 0 0.5rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
+.chat-page__action {
+  --p-button-padding-y: 0.5rem;
 
-  &__desc {
-    margin: 0;
-    color: var(--color-text-02);
-    font-size: 0.95rem;
+  min-height: 2.75rem;
+}
+
+.chat-page__action--outlined {
+  @include button.outlined-hover-primary;
+}
+
+.chat-page__action--primary {
+  @include button.primary-button;
+}
+
+.chat-page__window {
+  flex: 1;
+  min-height: 0;
+}
+
+/* На мобиле кнопки шапки — только иконки, 44×44. */
+@media (max-width: 768px) {
+  .chat-page__action {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 0;
+
+    :deep(.p-button-label) {
+      display: none;
+    }
+
+    :deep(.p-button-icon) {
+      margin: 0;
+    }
   }
 }
 </style>

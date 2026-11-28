@@ -12,6 +12,7 @@
         class="sidebar__toggle"
         :icon="isCollapsed ? 'pi pi-angle-right' : 'pi pi-angle-left'"
         :label="isCollapsed ? 'Развернуть сайдбар' : 'Свернуть сайдбар'"
+        size="2.75rem"
         @click="toggleCollapsed"
       />
     </div>

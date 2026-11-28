@@ -74,7 +74,9 @@ const logout = useLogout()
 <style scoped lang="scss">
 .private-layout {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--color-base-01);
   color: var(--color-text-01);
 
@@ -83,11 +85,12 @@ const logout = useLogout()
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 0;
   }
 
   &__content {
     flex: 1;
-    padding: 1.5rem 2rem;
+    min-height: 0;
     overflow-y: auto;
   }
 
@@ -116,16 +119,13 @@ const logout = useLogout()
 
   /* Мобильная версия: сайдбар скрыт, навигация — в нижних табах. */
   @media (max-width: 768px) {
-    display: block;
-    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+    /* Ровно высота нижних табов; остальной отступ даёт PageContainer. */
+    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
 
     &__sidebar {
       display: none;
     }
 
-    &__content {
-      padding: 1rem 1rem 0;
-    }
 
     &__logout {
       display: inline-flex;

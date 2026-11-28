@@ -1,0 +1,24 @@
+// Общие стили кнопок PrimeVue в фирменных цветах.
+
+/// Фирменная primary-кнопка.
+/// В тёмной схеме PrimeVue иначе берёт primary-400 (светло-зелёный).
+@mixin primary-button {
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-pressed);
+  --p-button-primary-active-border-color: var(--color-primary-pressed);
+  --p-button-primary-color: #fff;
+  --p-button-primary-hover-color: #fff;
+  --p-button-primary-active-color: #fff;
+}
+
+/// Outlined-кнопка: при наведении меняется только рамка на primary.
+/// Специфичность поднята выше `.p-button-outlined.p-button-secondary:hover`
+/// из PrimeVue, чтобы правило не зависело от порядка подключения CSS.
+@mixin outlined-hover-primary {
+  &.p-button.p-button-outlined:not(:disabled):hover {
+    border-color: var(--color-primary);
+  }
+}

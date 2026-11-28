@@ -25,6 +25,7 @@
         class="form-field__toggle"
         :icon="isRevealed ? 'pi pi-eye-slash' : 'pi pi-eye'"
         :label="isRevealed ? 'Скрыть пароль' : 'Показать пароль'"
+        color="var(--color-text-02)"
         :aria-pressed="isRevealed"
         :aria-controls="id"
         @click="toggleVisibility"
@@ -110,17 +111,25 @@ function toggleVisibility() {
   position: relative;
   display: flex;
 
-  /* Позиционирование поверх инпута; вид и ховер — в IconButton. */
-  .form-field__toggle {
+  /*
+   * Кнопка занимает всю высоту поля (и ширину, равную высоте).
+   * Вид, цвета и фокус — в IconButton.
+   */
+  .form-field__toggle.p-button {
     position: absolute;
-    top: 50%;
-    right: 0.35rem;
-    transform: translateY(-50%);
+    top: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    transform: none;
   }
 }
 
 .form-field__input--with-toggle {
-  padding-right: 2.75rem;
+  padding-right: 3.6rem;
 }
 
 .form-field__error {

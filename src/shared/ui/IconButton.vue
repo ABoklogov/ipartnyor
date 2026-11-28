@@ -7,7 +7,7 @@
     rounded
     :icon="icon"
     :aria-label="label"
-    :style="{ '--icon-button-hover-color': hoverColor }"
+    :style="{ '--icon-button-color': color, '--icon-button-hover-color': hoverColor, '--icon-button-size': size }"
   />
 </template>
 
@@ -24,10 +24,16 @@ withDefaults(
     icon: string
     /** Доступное имя: у кнопки нет текста, поэтому `aria-label` обязателен. */
     label: string
+    /** Размер кнопки, например `2.75rem`. */
+    size?: string
+    /** Базовый цвет иконки. */
+    color?: string
     /** Цвет иконки при наведении. */
     hoverColor?: string
   }>(),
   {
+    size: '2rem',
+    color: 'var(--color-text-01)',
     hoverColor: 'var(--color-primary)',
   },
 )
@@ -48,10 +54,10 @@ withDefaults(
   transition: color 0.2s;
 
   &.p-button {
-    width: 2rem;
-    min-width: 2rem;
-    height: 2rem;
-    min-height: 2rem;
+    width: var(--icon-button-size);
+    min-width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    min-height: var(--icon-button-size);
     padding: 0;
     border-radius: 50%;
   }
@@ -61,6 +67,11 @@ withDefaults(
    * базового токена, поэтому цвет задаём здесь (специфичность выше его правил).
    */
   &.p-button.p-button-secondary {
+    color: var(--icon-button-color);
+  }
+
+  /* Неактивная кнопка не должна выглядеть активной. */
+  &.p-button:disabled {
     color: var(--color-text-03);
   }
 
@@ -69,8 +80,9 @@ withDefaults(
     color: var(--icon-button-hover-color);
   }
 
-  /* Фокус как у инпутов — общий миксин. */
+  /* Фокус как у инпутов: их радиус (0.75rem) и общий ring. */
   &.p-button:focus-visible {
+    border-radius: 0.75rem;
     @include focus.focus-ring;
   }
 

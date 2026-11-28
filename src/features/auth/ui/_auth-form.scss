@@ -6,6 +6,7 @@
 // `.auth-form__fields`, margin-top — для `.auth-form__submit`.
 // На страницах миксин нужен только ради токенов (ссылки в AuthFooter).
 
+@use '@/shared/styles/button' as button;
 @use './submit-button' as submit;
 
 @mixin auth-form($fields-gap: 1rem, $submit-margin-top: 3rem) {
@@ -25,15 +26,7 @@
 
   // Button (primary)
   --p-button-border-radius: 0.75rem;
-  --p-button-primary-background: var(--color-primary);
-  --p-button-primary-border-color: var(--color-primary);
-  --p-button-primary-hover-background: var(--color-primary-hover);
-  --p-button-primary-hover-border-color: var(--color-primary-hover);
-  --p-button-primary-active-background: var(--color-primary-pressed);
-  --p-button-primary-active-border-color: var(--color-primary-pressed);
-  --p-button-primary-color: #fff;
-  --p-button-primary-hover-color: #fff;
-  --p-button-primary-active-color: #fff;
+  @include button.primary-button;
 
   // Button (link)
   --p-button-link-color: var(--color-link);
