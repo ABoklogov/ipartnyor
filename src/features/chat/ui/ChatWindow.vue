@@ -1,5 +1,12 @@
 <template>
   <div class="chat-window">
+    <IconButton
+      class="chat-window__fullscreen"
+      :icon="fullscreen ? 'pi pi-compress' : 'pi pi-expand'"
+      :label="fullscreen ? 'Свернуть диалог' : 'Развернуть диалог'"
+      @click="emit('toggleFullscreen')"
+    />
+
     <div
       ref="scrollRef"
       class="chat-window__scroll"
@@ -39,13 +46,23 @@
 
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
-import { EmptyState, LoadingSpinner } from '@/shared/ui'
+import { EmptyState, IconButton, LoadingSpinner } from '@/shared/ui'
 import type { ChatMessage } from '../model/types'
 import ChatMessageView from './ChatMessage.vue'
 
-const props = defineProps<{
-  messages: ChatMessage[]
-  isPending: boolean
+const props = withDefaults(
+  defineProps<{
+    messages: ChatMessage[]
+    isPending: boolean
+    fullscreen?: boolean
+  }>(),
+  {
+    fullscreen: false,
+  },
+)
+
+const emit = defineEmits<{
+  toggleFullscreen: []
 }>()
 
 const scrollRef = ref<HTMLElement | null>(null)
@@ -67,6 +84,7 @@ watch(
 
 <style scoped lang="scss">
 .chat-window {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -79,12 +97,21 @@ watch(
   border-radius: 0.75rem;
 }
 
+.chat-window__fullscreen {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+}
+
 .chat-window__scroll {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 0 1rem;
+  /* Место под плавающую кнопку разворачивания. */
+  padding: 2.75rem 1rem 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-base-03) transparent;
@@ -121,4 +148,5 @@ watch(
   color: var(--color-text-02);
   font-size: 0.9rem;
 }
+
 </style>

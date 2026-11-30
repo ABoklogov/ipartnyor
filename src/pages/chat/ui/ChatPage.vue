@@ -1,6 +1,9 @@
 <template>
   <PageContainer fill>
-    <div class="chat-page">
+    <div
+      class="chat-page"
+      :class="{ 'chat-page--fullscreen': chatUi.isFullscreen }"
+    >
       <div class="chat-page__toolbar">
         <Button
           class="chat-page__action chat-page__action--outlined"
@@ -26,6 +29,8 @@
         class="chat-page__window"
         :messages="messages"
         :is-pending="isPending"
+        :fullscreen="chatUi.isFullscreen"
+        @toggle-fullscreen="chatUi.toggleFullscreen()"
       />
 
       <ChatComposer
@@ -49,11 +54,13 @@ import {
   ChatWindow,
   NewDialogConfirm,
   useChatDialog,
+  useChatUiStore,
 } from '@/features/chat'
 import { PageContainer } from '@/shared/ui'
 
 const { messages, isPending, canSave, send, save, reset } = useChatDialog()
 
+const chatUi = useChatUiStore()
 const isNewDialogVisible = ref(false)
 </script>
 
@@ -115,5 +122,51 @@ const isNewDialogVisible = ref(false)
       margin: 0;
     }
   }
+}
+
+/* Полноэкранный чат поверх layout — на всех ширинах. */
+.chat-page--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+  gap: 0.75rem;
+  padding:
+    calc(1rem + env(safe-area-inset-top))
+    1rem
+    calc(1rem + env(safe-area-inset-bottom));
+  background: var(--color-base-01);
+  animation: chat-page-expand 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes chat-page-expand {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-page--fullscreen {
+    animation: none;
+  }
+}
+
+.chat-page--fullscreen .chat-page__toolbar {
+  display: none;
+}
+
+.chat-page--fullscreen .chat-page__window {
+  border: 1px solid var(--color-base-03);
+  border-radius: 0.75rem;
+}
+
+.chat-page--fullscreen :deep(.chat-composer) {
+  padding: 0;
 }
 </style>

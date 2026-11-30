@@ -115,6 +115,11 @@ function active(name: string): boolean {
   &--collapsed {
     width: 3.75rem;
     min-width: 3.75rem;
+
+    .sidebar__header {
+      justify-content: center;
+      padding: 0;
+    }
   }
 
   &__header {
