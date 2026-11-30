@@ -10,7 +10,7 @@
           severity="secondary"
           outlined
           :disabled="!messages.length"
-          @click="reset"
+          @click="isNewDialogVisible = true"
         />
         <Button
           class="chat-page__action chat-page__action--primary"
@@ -32,16 +32,29 @@
         :disabled="isPending"
         @send="send"
       />
+
+      <NewDialogConfirm
+        v-model:visible="isNewDialogVisible"
+        @confirm="reset"
+      />
     </div>
   </PageContainer>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import Button from 'primevue/button'
-import { ChatComposer, ChatWindow, useChatDialog } from '@/features/chat'
+import {
+  ChatComposer,
+  ChatWindow,
+  NewDialogConfirm,
+  useChatDialog,
+} from '@/features/chat'
 import { PageContainer } from '@/shared/ui'
 
 const { messages, isPending, canSave, send, save, reset } = useChatDialog()
+
+const isNewDialogVisible = ref(false)
 </script>
 
 <style scoped lang="scss">
@@ -70,7 +83,12 @@ const { messages, isPending, canSave, send, save, reset } = useChatDialog()
 }
 
 .chat-page__action--outlined {
-  @include button.outlined-hover-primary;
+  @include button.outlined-white;
+
+  &.p-button.p-button-outlined:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 }
 
 .chat-page__action--primary {

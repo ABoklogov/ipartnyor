@@ -1,5 +1,6 @@
 export { default as ChatWindow } from './ui/ChatWindow.vue'
 export { default as ChatComposer } from './ui/ChatComposer.vue'
+export { default as NewDialogConfirm } from './ui/NewDialogConfirm.vue'
 export { useChatMutation } from './model/use-chat'
 export { useChatDialog } from './model/use-chat-dialog'
 export { serializeDialog } from './model/serialize-dialog'

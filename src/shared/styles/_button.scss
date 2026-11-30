@@ -14,6 +14,21 @@
   --p-button-primary-active-color: #fff;
 }
 
+/// Outlined-кнопка с белой рамкой и белым текстом.
+/// При наведении меняется только рамка (на primary).
+@mixin outlined-white {
+  @include outlined-hover-primary;
+
+  &.p-button.p-button-outlined {
+    color: var(--color-text-01);
+    border-color: var(--color-text-01);
+  }
+
+  &.p-button.p-button-outlined:hover:not(:disabled) {
+    color: var(--color-text-01);
+  }
+}
+
 /// Outlined-кнопка: при наведении меняется только рамка на primary.
 /// Специфичность поднята выше `.p-button-outlined.p-button-secondary:hover`
 /// из PrimeVue, чтобы правило не зависело от порядка подключения CSS.
