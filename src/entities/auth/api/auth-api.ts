@@ -1,5 +1,5 @@
 import { isAxiosError } from 'axios'
-import { apiClient } from '@/shared/api'
+import { API_ENDPOINTS, apiClient } from '@/shared/api'
 import type {
   AuthResponse,
   AuthUser,
@@ -88,16 +88,16 @@ async function sendCredentials(
 }
 
 export function loginRequest(payload: LoginPayload): Promise<AuthUser> {
-  return sendCredentials('/login', payload)
+  return sendCredentials(API_ENDPOINTS.auth.login, payload)
 }
 
 export function registerRequest(payload: RegisterPayload): Promise<AuthUser> {
-  return sendCredentials('/register', payload)
+  return sendCredentials(API_ENDPOINTS.auth.register, payload)
 }
 
 /** Вход по коду доступа: сервер ставит ту же cookie, что и обычный вход. */
 export function demoLoginRequest(payload: DemoLoginPayload): Promise<AuthUser> {
-  return sendCredentials('/demo-login', payload)
+  return sendCredentials(API_ENDPOINTS.auth.demoLogin, payload)
 }
 
 /** Демо-доступ на 24 часа: сервер отправляет письмо со ссылкой `/api/verify`. */
@@ -105,7 +105,7 @@ export async function trialRequest(payload: TrialPayload): Promise<TrialResponse
   let data: unknown
 
   try {
-    const response = await apiClient.post<TrialResponse>('/request-trial', payload)
+    const response = await apiClient.post<TrialResponse>(API_ENDPOINTS.auth.requestTrial, payload)
     data = response.data
   } catch (error) {
     throw toAuthApiError(error)
@@ -128,7 +128,7 @@ export async function meRequest(): Promise<AuthUser> {
   let data: unknown
 
   try {
-    const response = await apiClient.get<AuthUser>('/me', { timeout: 8000 })
+    const response = await apiClient.get<AuthUser>(API_ENDPOINTS.auth.me, { timeout: 8000 })
     data = response.data
   } catch (error) {
     throw toAuthApiError(error)
@@ -139,7 +139,7 @@ export async function meRequest(): Promise<AuthUser> {
 
 export async function logoutRequest(): Promise<void> {
   try {
-    await apiClient.post('/logout')
+    await apiClient.post(API_ENDPOINTS.auth.logout)
   } catch (error) {
     throw toAuthApiError(error)
   }

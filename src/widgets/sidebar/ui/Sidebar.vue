@@ -221,5 +221,17 @@ function active(name: string): boolean {
       color: var(--color-negative-text) !important;
     }
   }
+
+  @media (min-width: 769px) {
+    &__brand {
+      /* 16px при базовом 1rem = 14px */
+      font-size: 1.1429rem;
+    }
+
+    &__nav-item {
+      /* 14px */
+      font-size: 1rem;
+    }
+  }
 }
 </style>

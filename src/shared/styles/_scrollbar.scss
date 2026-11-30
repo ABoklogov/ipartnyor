@@ -1,0 +1,31 @@
+/// Тонкий скроллбар в цветах приложения (как в чате).
+@mixin scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-03) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Курсор-рука именно над скроллом, а не над контентом. */
+  &::-webkit-scrollbar,
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-thumb,
+  &::-webkit-scrollbar-corner {
+    cursor: pointer;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-base-03);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-03);
+  }
+}

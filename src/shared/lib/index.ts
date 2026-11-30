@@ -5,4 +5,4 @@ export {
   stopGlobalLoading,
 } from './global-loading'
 export { markdownToPlainText } from './markdown-to-text'
-export { downloadTextFile } from './download'
+export { downloadBlob, downloadTextFile } from './download'

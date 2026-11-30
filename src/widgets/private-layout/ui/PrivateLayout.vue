@@ -133,4 +133,16 @@ const logout = useLogout()
     }
   }
 }
+
+@media (min-width: 769px) {
+  .private-layout__page-title {
+    /* 16px при базовом 1rem = 14px */
+    font-size: 1.1429rem;
+  }
+
+  .private-layout__user-name {
+    /* 14px */
+    font-size: 1rem;
+  }
+}
 </style>

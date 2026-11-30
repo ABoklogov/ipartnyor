@@ -83,6 +83,8 @@ watch(
 </script>
 
 <style scoped lang="scss">
+@use '@/shared/styles/scrollbar' as scrollbar;
+
 .chat-window {
   position: relative;
   display: flex;
@@ -113,25 +115,7 @@ watch(
   /* Место под плавающую кнопку разворачивания. */
   padding: 2.75rem 1rem 0;
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-base-03) transparent;
-
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: var(--color-base-03);
-    border-radius: 3px;
-  }
-
-  &::-webkit-scrollbar-thumb:hover {
-    background: var(--color-text-03);
-  }
+  @include scrollbar.scrollbar;
 }
 
 .chat-window__messages {

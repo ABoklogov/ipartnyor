@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
+/* Базовый размер: 1rem = 14px на десктопе, 12px на мобиле. */
+html {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 12px;
+  }
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
