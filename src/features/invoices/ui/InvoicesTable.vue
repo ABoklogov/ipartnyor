@@ -37,13 +37,11 @@
       </template>
 
       <template #empty>
-        <div class="invoices-table__empty">
-          <i
-            class="pi pi-inbox"
-            aria-hidden="true"
-          />
-          <span>Счетов пока нет</span>
-        </div>
+        <EmptyState
+          compact
+          icon="pi pi-inbox"
+          description="Счетов пока нет"
+        />
       </template>
     </DataTable>
   </div>
@@ -54,7 +52,7 @@ import { computed, ref, watch } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import type { InvoiceRow } from '@/entities/invoice'
-import { LoadingSpinner, PaginationControls } from '@/shared/ui'
+import { EmptyState, LoadingSpinner, PaginationControls } from '@/shared/ui'
 
 const props = defineProps<{
   invoices: InvoiceRow[]
@@ -191,17 +189,4 @@ function onPage(firstValue: number): void {
   --p-datatable-paginator-top-border-color: var(--color-base-03);
 }
 
-.invoices-table__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 2.5rem 1rem;
-  color: var(--color-text-02);
-
-  .pi {
-    color: var(--color-primary);
-    font-size: 1.75rem;
-  }
-}
 </style>

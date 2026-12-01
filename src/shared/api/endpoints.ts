@@ -18,4 +18,7 @@ export const API_ENDPOINTS = {
     upload: '/table/upload',
     export: '/table/export.xlsx',
   },
+  pdf: {
+    fix: '/pdf/fix',
+  },
 } as const
