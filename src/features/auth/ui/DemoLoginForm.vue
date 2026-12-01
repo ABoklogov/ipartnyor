@@ -12,6 +12,10 @@
         name="code"
         label="Код доступа"
         placeholder="Код доступа"
+        type="password"
+        autocomplete="one-time-code"
+        reveal-label="Показать код"
+        hide-label="Скрыть код"
         :error="errors.code"
       />
 

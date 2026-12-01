@@ -24,7 +24,7 @@
         type="button"
         class="form-field__toggle"
         :icon="isRevealed ? 'pi pi-eye-slash' : 'pi pi-eye'"
-        :label="isRevealed ? 'Скрыть пароль' : 'Показать пароль'"
+        :label="isRevealed ? hideLabel : revealLabel"
         color="var(--color-text-02)"
         :aria-pressed="isRevealed"
         :aria-controls="id"
@@ -60,12 +60,18 @@ const props = withDefaults(
     type?: string
     autocomplete?: string
     placeholder?: string
+    /** Доступное имя кнопки, когда секрет скрыт. */
+    revealLabel?: string
+    /** Доступное имя кнопки, когда секрет показан. */
+    hideLabel?: string
   }>(),
   {
     error: undefined,
     type: 'text',
     autocomplete: undefined,
     placeholder: undefined,
+    revealLabel: 'Показать пароль',
+    hideLabel: 'Скрыть пароль',
   },
 )
 
