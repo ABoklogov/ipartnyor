@@ -91,6 +91,7 @@ const isNewDialogVisible = ref(false)
 
 .chat-page__action--outlined {
   @include button.outlined-white;
+  @include button.outlined-hover-primary;
 
   &.p-button.p-button-outlined:disabled {
     opacity: 0.55;

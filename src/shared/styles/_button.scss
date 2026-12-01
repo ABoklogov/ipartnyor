@@ -15,10 +15,8 @@
 }
 
 /// Outlined-кнопка с белой рамкой и белым текстом.
-/// При наведении меняется только рамка (на primary).
+/// При наведении рамка остаётся белой, фон слегка светлеет (стандартный hover PrimeVue).
 @mixin outlined-white {
-  @include outlined-hover-primary;
-
   &.p-button.p-button-outlined {
     color: var(--color-text-01);
     border-color: var(--color-text-01);
@@ -26,6 +24,7 @@
 
   &.p-button.p-button-outlined:hover:not(:disabled) {
     color: var(--color-text-01);
+    border-color: var(--color-text-01);
   }
 }
 
