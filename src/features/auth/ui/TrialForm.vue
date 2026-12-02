@@ -52,10 +52,16 @@ const { mutateAsync: requestTrial } = useRequestTrialMutation()
 const onSubmit = handleSubmit(async (values) => {
   try {
     const result = await requestTrial(values)
+    const isSent = result.status === 'sent'
+    const isFailed = result.status === 'mail_failed'
 
     toast.add({
-      severity: 'success',
-      summary: 'Письмо отправлено',
+      severity: isFailed ? 'error' : isSent ? 'success' : 'info',
+      summary: isFailed
+        ? 'Не удалось отправить письмо'
+        : isSent
+          ? 'Письмо отправлено'
+          : 'Доступ уже активирован',
       detail: result.message || `Ссылка на демо-доступ отправлена на ${values.email}.`,
       life: 8000,
     })
