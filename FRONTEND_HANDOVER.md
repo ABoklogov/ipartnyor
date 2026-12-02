@@ -3,7 +3,7 @@
 ## 1. Что это
 
 B2B SaaS: загрузка счетов/заявок, распознавание (OCR + LLM), таблица результатов, RAG-чат по документации.
-Бэкенд — **FastAPI** (Python 3.12), фронт сейчас — **серверные Jinja-шаблоны + vanilla JS** (без сборки).
+Бэкенд — **FastAPI** (Python 3.12), фронт — **Vue 3 SPA** (Vite + TypeScript).
 
 - Прод: **https://ipartnyor.ru**
 - Репозиторий: `https://github.com/Machine-Magician/ipartnyor` (ветка `main`)
@@ -12,40 +12,42 @@ B2B SaaS: загрузка счетов/заявок, распознавание
 ## 2. Где лежит фронт
 
 ```
-templates/index.html   — разметка (Jinja, но почти чистый HTML)
-static/app.js          — вся клиентская логика (vanilla JS, ~13 КБ)
-static/style.css       — стили
-static/samples/        — примеры файлов
+src/            — исходники Vue 3 SPA (FSD: app/pages/widgets/features/entities/shared)
+public/         — статика, которая копируется в dist как есть
+dist/           — production-сборка (создаётся `npm run build`)
 ```
 
-Сборки нет: файлы отдаются как есть. После правок достаточно обновить `static/` и перезапустить контейнер.
+На сервере собранный фронт лежит в `/opt/ipartnyor/frontend` и раздаётся отдельным контейнером
+`ipartnyor-frontend` (Caddy, сеть `ml_network`).
 
 ## 3. Как запустить локально
 
 ```bash
-git clone https://github.com/Machine-Magician/ipartnyor.git
-cd ipartnyor
-cp .env.example .env      # заполнить минимум JWT_SECRET
-docker compose up --build
-# http://localhost:8000
+npm ci
+npm run dev
+# http://localhost:5173
 ```
 
-Для живой правки фронта без пересборки — в `docker-compose.yml` добавить:
+В dev-режиме `/api` проксируется на бэкенд. По умолчанию — `http://127.0.0.1:8000`; чтобы ходить в прод,
+создай `.env.local`:
 
-```yaml
-    volumes:
-      - ./static:/app/static
-      - ./templates:/app/templates
+```
+VITE_API_PROXY_TARGET=https://ipartnyor.ru
 ```
 
-Тогда `app.js`/`style.css` правятся на лету (обновление — Ctrl+F5).
+Сборка и предпросмотр:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## 4. Аутентификация
 
 - После входа сервер ставит **httponly-cookie** `ipartnyor_token` (JWT).
 - Фронт не хранит токен в `localStorage` — только отправляет cookie (`credentials: "same-origin"`).
 - `401` — сессии нет: показать экран входа.
-- `403` — доступ ограничен: в `app.js` уже есть баннер с текстами про истёкший trial, лимит документов и неподтверждённую почту.
+- `403` — доступ ограничен: фронт показывает текст из `detail` (истёкший trial, лимит документов, неподтверждённая почта).
 
 **Три способа получить доступ:**
 
@@ -113,28 +115,87 @@ docker compose up --build
 
 1. **Не менять контракты API** (`/api/...`, имена полей) без согласования — на них завязаны n8n-интеграции.
 2. **Не хранить секреты во фронте** (ключи, токены, пароли). Всё, что чувствительное, — только на сервере.
-3. Язык интерфейса — русский, тексты ошибок уже сформулированы в `app.js` (`friendlyAuthError`).
-4. `static/app.js` — один файл; при разрастании можно разбивать на модули, но без сборщика (ES-модули браузер поддержит).
+3. Язык интерфейса — русский; текст ошибки API берётся из `detail` через общий `getApiErrorMessage`.
+4. Фронт — Vue 3 SPA на Vite с FSD-структурой; сборка обязательна (`npm run build`), `dist/` в git не коммитится.
 5. Мобильная вёрстка — приветствуется, текущий CSS минимальный.
 
 ## 8. Деплой
 
+Прод: **https://ipartnyor.ru**
+Сервер: `root@82.147.89.74` (доступ по SSH-ключу).
+
+### 8.1. Фронт (SPA)
+
 ```bash
-git push origin feature/...
-# после мержа в main на сервере:
+npm ci
+npm run build
+rsync -az --delete dist/ root@82.147.89.74:/opt/ipartnyor/frontend/
+```
+
+`rsync --delete` удаляет старые хэшированные ассеты. Контейнер `ipartnyor-frontend` после деплоя
+перезапускать не нужно — Caddy читает файлы с диска.
+
+Проверка:
+
+```bash
+curl -I https://ipartnyor.ru/
+curl -I https://ipartnyor.ru/invoices
+curl -I https://ipartnyor.ru/api/me   # 401 — API доступен через прокси
+```
+
+`index.html` отдаётся с `Cache-Control: no-cache`, `/assets/*` — с `immutable`, поэтому после деплоя
+достаточно обычного обновления страницы.
+
+### 8.2. Caddy
+
+Конфиг: `/opt/proxy/Caddyfile`. Схема маршрутов:
+
+```caddyfile
+ipartnyor.ru, www.ipartnyor.ru {
+    encode gzip
+
+    handle /api/* {
+        reverse_proxy ipartnyor:8000
+    }
+
+    handle /docs* {
+        reverse_proxy ipartnyor:8000
+    }
+
+    handle /openapi.json {
+        reverse_proxy ipartnyor:8000
+    }
+
+    handle /health {
+        reverse_proxy ipartnyor:8000
+    }
+
+    handle /static/* {
+        reverse_proxy ipartnyor:8000
+    }
+
+    handle {
+        reverse_proxy ipartnyor-frontend:80
+    }
+}
+```
+
+После изменения конфига:
+
+```bash
+ssh root@82.147.89.74
+cp /opt/proxy/Caddyfile /opt/proxy/Caddyfile.bak-$(date +%Y%m%d-%H%M%S)
+docker exec proxy caddy validate --config /etc/caddy/Caddyfile
+docker restart proxy
+```
+
+### 8.3. Бэкенд
+
+```bash
 cd /opt/ipartnyor
-git pull            # или scp изменённых файлов
+git pull
 docker compose up -d --build
 ```
-
-Если фронт переедет в отдельный контейнер (SPA на React/Vue), схема будет такой:
-
-```
-Caddy:  /      → frontend:80
-        /api   → ipartnyor:8000
-```
-
-В этом случае нужен отдельный `Dockerfile` со сборкой и маршрут в `/opt/proxy/Caddyfile`.
 
 ## 9. Что не передавать в переписке
 
