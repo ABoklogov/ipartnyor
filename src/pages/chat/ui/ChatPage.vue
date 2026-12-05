@@ -95,12 +95,12 @@ onDeactivated(() => {
 .chat-page__action {
   --p-button-padding-y: 0.5rem;
 
+  height: 2.75rem;
   min-height: 2.75rem;
 }
 
 .chat-page__action--outlined {
   @include button.outlined-white;
-  @include button.outlined-hover-primary;
 
   &.p-button.p-button-outlined:disabled {
     opacity: 0.55;

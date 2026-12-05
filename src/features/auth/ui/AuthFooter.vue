@@ -13,6 +13,12 @@
         :label="link.label"
       />
     </span>
+
+    <span class="auth-form__legal">
+      <RouterLink :to="{ name: ROUTE_POLICY_PERSONAL_DATA }">Политика ПДн</RouterLink>
+      <RouterLink :to="{ name: ROUTE_POLICY_COOKIES }">Cookie</RouterLink>
+      <RouterLink :to="{ name: ROUTE_POLICY_CONSENT }">Согласие</RouterLink>
+    </span>
   </div>
 </template>
 
@@ -21,6 +27,11 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import Button from 'primevue/button'
 import { AUTH_FOOTER_LINKS } from '../model/footer-links'
+import {
+  ROUTE_POLICY_COOKIES,
+  ROUTE_POLICY_CONSENT,
+  ROUTE_POLICY_PERSONAL_DATA,
+} from '@/shared/config'
 
 const route = useRoute()
 
@@ -42,6 +53,28 @@ const visibleLinks = computed(() =>
   color: var(--color-text-02);
   font-size: 0.9rem;
   text-align: center;
+}
+
+.auth-form__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+
+  a {
+    color: var(--color-text-03);
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--color-text-01);
+    }
+
+    &:focus-visible {
+      @include focus.focus-ring;
+    }
+  }
 }
 
 .auth-form__link {

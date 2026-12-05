@@ -24,6 +24,10 @@ export default defineConfig(({ mode }) => {
           target: apiProxyTarget,
           changeOrigin: true,
           secure: true,
+          // Бэкенд ставит consent_id с Domain=.ipartnyor.ru; на localhost
+          // браузер такую cookie отвергает. В dev убираем Domain, чтобы
+          // согласие сохранялось между перезагрузками.
+          cookieDomainRewrite: '',
         },
       },
     },

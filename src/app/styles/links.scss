@@ -1,0 +1,11 @@
+@use '@/shared/styles/focus' as focus;
+
+/*
+ * Единый фокус для всех ссылок: зелёное свечение и скруглённая обводка.
+ * Кнопки-ссылки PrimeVue (`.p-button`) исключены — у них свой focus-ring.
+ */
+a:not(.p-button):focus-visible {
+  border-radius: 0.3rem;
+  outline: 0 solid transparent;
+  @include focus.focus-ring;
+}

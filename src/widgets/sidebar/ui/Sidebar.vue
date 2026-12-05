@@ -35,6 +35,17 @@
     </nav>
 
     <div class="sidebar__footer">
+      <RouterLink
+        class="sidebar__nav-item sidebar__nav-item--legal"
+        :to="{ name: ROUTE_POLICY_CONSENT }"
+      >
+        <span class="sidebar__nav-indicator" />
+        <i class="sidebar__nav-icon pi pi-shield" />
+        <span
+          v-show="!isCollapsed"
+          class="sidebar__nav-label"
+        >Согласие</span>
+      </RouterLink>
       <a
         class="sidebar__nav-item sidebar__nav-item--logout"
         href="#"
@@ -61,6 +72,7 @@ import {
   ROUTE_DOCUMENTS,
   ROUTE_PDF_FIXER,
   ROUTE_STORAGE,
+  ROUTE_POLICY_CONSENT,
   PAGE_CHAT,
   PAGE_INVOICES,
   PAGE_DOCUMENTS,

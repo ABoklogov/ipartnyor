@@ -1,0 +1,19 @@
+@use '@/shared/styles/focus' as focus;
+
+/*
+ * Чекбоксы PrimeVue: единое свечение при фокусе, как у полей ввода и кнопок.
+ * Инпут визуально скрыт, поэтому фокус рисует тема на `.p-checkbox-box`.
+ */
+.p-checkbox {
+  --p-checkbox-focus-ring-shadow: 0 0 0 3px rgb(138 184 46 / 40%);
+  --p-checkbox-focus-ring-width: 0;
+  --p-checkbox-focus-ring-style: solid;
+  --p-checkbox-focus-ring-color: transparent;
+  --p-checkbox-focus-ring-offset: 0;
+}
+
+.p-checkbox.p-component:not(.p-disabled):has(.p-checkbox-input:focus) .p-checkbox-box,
+.p-checkbox.p-component:not(.p-disabled):has(.p-checkbox-input:focus-visible) .p-checkbox-box {
+  outline: 0 solid transparent;
+  @include focus.focus-ring;
+}

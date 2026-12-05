@@ -11,6 +11,11 @@ export const ROUTE_DOCUMENTS = 'documents'
 export const ROUTE_PDF_FIXER = 'pdf-fixer'
 export const ROUTE_STORAGE = 'storage'
 export const ROUTE_NOT_FOUND = 'not-found'
+export const ROUTE_POLICY_PERSONAL_DATA = 'policy-personal-data'
+export const ROUTE_POLICY_COOKIES = 'policy-cookies'
+export const ROUTE_POLICY_OFFER = 'policy-offer'
+export const ROUTE_POLICY_CONFIDENTIALITY = 'policy-confidentiality'
+export const ROUTE_POLICY_CONSENT = 'policy-consent'
 
 // ============================
 // Пути маршрутов (route path)
@@ -24,6 +29,11 @@ export const PATH_INVOICES = '/invoices'
 export const PATH_DOCUMENTS = '/documents'
 export const PATH_PDF_FIXER = '/pdf-fixer'
 export const PATH_STORAGE = '/storage'
+export const PATH_POLICY_PERSONAL_DATA = '/policy/personal-data'
+export const PATH_POLICY_COOKIES = '/policy/cookies'
+export const PATH_POLICY_OFFER = '/policy/offer'
+export const PATH_POLICY_CONFIDENTIALITY = '/policy/confidentiality'
+export const PATH_POLICY_CONSENT = '/policy/consent'
 
 // ============================
 // Названия страниц (для UI)

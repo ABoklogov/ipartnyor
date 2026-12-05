@@ -95,6 +95,7 @@ function onFileChange(event: Event): void {
 .invoices-actions__action {
   --p-button-padding-y: 0.5rem;
 
+  height: 2.75rem;
   min-height: 2.75rem;
 }
 

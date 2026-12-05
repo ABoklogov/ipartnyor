@@ -144,6 +144,7 @@ async function onFix(): Promise<void> {
 .pdf-fixer__action {
   --p-button-padding-y: 0.5rem;
 
+  height: 2.75rem;
   min-height: 2.75rem;
 }
 

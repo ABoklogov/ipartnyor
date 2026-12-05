@@ -10,10 +10,10 @@
     />
     <span>{{ message }}</span>
     <Button
+      class="invoices-error__retry"
       label="Повторить"
       severity="secondary"
-      text
-      size="small"
+      outlined
       @click="emit('retry')"
     />
   </div>
@@ -32,6 +32,8 @@ const emit = defineEmits<{
 </script>
 
 <style scoped lang="scss">
+@use '@/shared/styles/button' as button;
+
 .invoices-error {
   display: flex;
   flex-shrink: 0;
@@ -42,5 +44,10 @@ const emit = defineEmits<{
   background: rgb(249 112 102 / 10%);
   border: 1px solid rgb(249 112 102 / 35%);
   border-radius: 0.75rem;
+
+  &__retry {
+    @include button.outlined-white;
+    flex-shrink: 0;
+  }
 }
 </style>

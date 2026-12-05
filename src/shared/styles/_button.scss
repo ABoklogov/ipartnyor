@@ -1,5 +1,44 @@
 // Общие стили кнопок PrimeVue в фирменных цветах.
 
+/// Единая высота action-кнопок.
+@mixin button-base {
+  height: 2.75rem;
+  min-height: 2.75rem;
+}
+
+/// Outlined-кнопка: при наведении меняется только рамка на primary.
+/// Специфичность поднята выше `.p-button-outlined.p-button-secondary:hover`
+/// из PrimeVue, чтобы правило не зависело от порядка подключения CSS.
+@mixin outlined-hover-primary {
+  &.p-button.p-button-outlined:not(:disabled):hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/// Outlined-кнопка с белой рамкой и белым текстом — как в шапке чата.
+/// При наведении рамка становится primary, фон остаётся прозрачным.
+@mixin outlined-white {
+  @include button-base;
+  @include outlined-hover-primary;
+
+  &.p-button.p-button-outlined {
+    color: var(--color-text-01);
+    border-color: var(--color-text-01);
+    background: transparent;
+  }
+
+  &.p-button.p-button-outlined:hover:not(:disabled) {
+    color: var(--color-text-01);
+    background: transparent;
+    border-color: var(--color-primary);
+  }
+
+  &.p-button.p-button-outlined:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
 /// Фирменная primary-кнопка.
 /// В тёмной схеме PrimeVue иначе берёт primary-400 (светло-зелёный).
 @mixin primary-button {
@@ -14,25 +53,34 @@
   --p-button-primary-active-color: #fff;
 }
 
-/// Outlined-кнопка с белой рамкой и белым текстом.
-/// При наведении рамка остаётся белой, фон слегка светлеет (стандартный hover PrimeVue).
-@mixin outlined-white {
-  &.p-button.p-button-outlined {
-    color: var(--color-text-01);
-    border-color: var(--color-text-01);
+/// Danger-кнопка: как outlined, но с красной рамкой и красным текстом.
+@mixin danger-button {
+  @include button-base;
+
+  --p-button-danger-background: transparent;
+  --p-button-danger-border-color: var(--color-negative-text);
+  --p-button-danger-hover-background: transparent;
+  --p-button-danger-hover-border-color: var(--color-negative-text);
+  --p-button-danger-hover-color: var(--color-negative-text);
+  --p-button-danger-active-background: transparent;
+  --p-button-danger-active-border-color: var(--color-negative-text);
+  --p-button-danger-color: var(--color-negative-text);
+
+  &.p-button.p-button-danger {
+    color: var(--color-negative-text);
+    background: transparent;
+    border-color: var(--color-negative-text);
   }
 
-  &.p-button.p-button-outlined:hover:not(:disabled) {
-    color: var(--color-text-01);
-    border-color: var(--color-text-01);
+  &.p-button.p-button-danger:hover:not(:disabled),
+  &.p-button.p-button-danger:active:not(:disabled) {
+    color: var(--color-negative-text);
+    background: transparent;
+    border-color: var(--color-negative-text);
   }
-}
 
-/// Outlined-кнопка: при наведении меняется только рамка на primary.
-/// Специфичность поднята выше `.p-button-outlined.p-button-secondary:hover`
-/// из PrimeVue, чтобы правило не зависело от порядка подключения CSS.
-@mixin outlined-hover-primary {
-  &.p-button.p-button-outlined:not(:disabled):hover {
-    border-color: var(--color-primary);
+  &.p-button.p-button-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 }

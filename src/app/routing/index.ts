@@ -20,6 +20,16 @@ import {
   PATH_DOCUMENTS,
   PATH_PDF_FIXER,
   PATH_STORAGE,
+  ROUTE_POLICY_PERSONAL_DATA,
+  ROUTE_POLICY_COOKIES,
+  ROUTE_POLICY_OFFER,
+  ROUTE_POLICY_CONFIDENTIALITY,
+  ROUTE_POLICY_CONSENT,
+  PATH_POLICY_PERSONAL_DATA,
+  PATH_POLICY_COOKIES,
+  PATH_POLICY_OFFER,
+  PATH_POLICY_CONFIDENTIALITY,
+  PATH_POLICY_CONSENT,
 } from '@/shared/config'
 
 /**
@@ -49,6 +59,35 @@ const publicRoutes = [
     name: ROUTE_DEMO_LOGIN,
     component: () => import('@/pages/auth/demo-login/ui/DemoLoginPage.vue'),
     beforeEnter: [redirectIfAuth],
+  },
+  {
+    path: PATH_POLICY_PERSONAL_DATA,
+    name: ROUTE_POLICY_PERSONAL_DATA,
+    component: () => import('@/pages/legal/ui/LegalDocumentPage.vue'),
+    props: { documentId: 'policy' },
+  },
+  {
+    path: PATH_POLICY_COOKIES,
+    name: ROUTE_POLICY_COOKIES,
+    component: () => import('@/pages/legal/ui/LegalDocumentPage.vue'),
+    props: { documentId: 'cookie' },
+  },
+  {
+    path: PATH_POLICY_OFFER,
+    name: ROUTE_POLICY_OFFER,
+    component: () => import('@/pages/legal/ui/LegalDocumentPage.vue'),
+    props: { documentId: 'offer' },
+  },
+  {
+    path: PATH_POLICY_CONFIDENTIALITY,
+    name: ROUTE_POLICY_CONFIDENTIALITY,
+    component: () => import('@/pages/legal/ui/LegalDocumentPage.vue'),
+    props: { documentId: 'agreement' },
+  },
+  {
+    path: PATH_POLICY_CONSENT,
+    name: ROUTE_POLICY_CONSENT,
+    component: () => import('@/pages/legal/ui/ConsentSettingsPage.vue'),
   },
 ]
 

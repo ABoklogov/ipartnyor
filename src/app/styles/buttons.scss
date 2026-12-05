@@ -8,3 +8,23 @@
 .p-button.p-button:focus-visible {
   @include focus.focus-ring;
 }
+
+/*
+ * Единое состояние загрузки: текст скрыт, спиннер по центру кнопки.
+ * Так же работает кнопка «Войти»; правило общее для всех action-кнопок.
+ */
+.p-button.p-button-loading {
+  position: relative;
+}
+
+.p-button.p-button-loading .p-button-label {
+  visibility: hidden;
+}
+
+.p-button.p-button-loading .p-button-loading-icon {
+  position: absolute;
+  inset: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+}

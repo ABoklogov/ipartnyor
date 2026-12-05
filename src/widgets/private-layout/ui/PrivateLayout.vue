@@ -9,6 +9,13 @@
         <template #end>
           <span class="private-layout__user-name">{{ userName }}</span>
           <IconButton
+            as="router-link"
+            :to="{ name: ROUTE_POLICY_CONSENT }"
+            class="private-layout__consent"
+            icon="pi pi-shield"
+            label="Настройки согласия"
+          />
+          <IconButton
             class="private-layout__logout"
             icon="pi pi-sign-out"
             label="Выйти"
@@ -51,6 +58,7 @@ import {
   ROUTE_DOCUMENTS,
   ROUTE_PDF_FIXER,
   ROUTE_STORAGE,
+  ROUTE_POLICY_CONSENT,
 } from '@/shared/config'
 
 const route = useRoute()
@@ -118,8 +126,9 @@ const logout = useLogout()
     white-space: nowrap;
   }
 
-  /* Выход в шапке нужен только там, где сайдбар скрыт. */
-  &__logout {
+  /* Выход и настройки согласия в шапке нужны только там, где сайдбар скрыт. */
+  &__logout,
+  &__consent {
     display: none;
   }
 
@@ -132,7 +141,8 @@ const logout = useLogout()
       display: none;
     }
 
-    &__logout {
+    &__logout,
+    &__consent {
       display: inline-flex;
       flex-shrink: 0;
     }

@@ -5,7 +5,8 @@
   --p-button-padding-x: 3rem;
 
   position: relative;
-  min-height: 3.2rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
   margin-top: $margin-top;
 
   /* Стрелка справа: абсолютно позиционируем только обычную иконку. */
@@ -13,7 +14,7 @@
     position: absolute;
     right: 1.1rem;
     top: 50%;
-    font-size: 1.6rem;
+    font-size: 1.25rem;
     transform: translateY(-50%);
   }
 
