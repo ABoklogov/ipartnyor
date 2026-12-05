@@ -72,10 +72,10 @@ function goTo(page: number): void {
 }
 
 .pagination-controls :deep(.icon-button.p-button) {
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  min-height: 32px;
+  width: var(--app-control-height);
+  min-width: var(--app-control-height);
+  height: var(--app-control-height);
+  min-height: var(--app-control-height);
 }
 
 .pagination-controls :deep(.p-button .p-button-icon) {
@@ -84,10 +84,10 @@ function goTo(page: number): void {
 
 @media (max-width: 768px) {
   .pagination-controls :deep(.icon-button.p-button) {
-    width: 28px;
-    min-width: 28px;
-    height: 28px;
-    min-height: 28px;
+    width: var(--app-control-height);
+    min-width: var(--app-control-height);
+    height: var(--app-control-height);
+    min-height: var(--app-control-height);
   }
 
 }

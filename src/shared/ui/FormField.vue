@@ -134,6 +134,10 @@ function toggleVisibility() {
   }
 }
 
+.form-field__control :deep(.p-inputtext) {
+  height: var(--app-control-height);
+}
+
 .form-field__input--with-toggle {
   padding-right: 3.6rem;
 }

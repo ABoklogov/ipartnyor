@@ -12,7 +12,7 @@
         class="sidebar__toggle"
         :icon="isCollapsed ? 'pi pi-angle-right' : 'pi pi-angle-left'"
         :label="isCollapsed ? 'Развернуть сайдбар' : 'Свернуть сайдбар'"
-        size="2.75rem"
+        size="var(--app-control-height)"
         @click="toggleCollapsed"
       />
     </div>
@@ -173,7 +173,7 @@ function active(name: string): boolean {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    height: 2.75rem;
+    height: var(--app-control-height);
     padding: 0 1rem;
     color: var(--color-text-02);
     text-decoration: none;

@@ -2,8 +2,8 @@
 
 /// Единая высота action-кнопок.
 @mixin button-base {
-  height: 2.75rem;
-  min-height: 2.75rem;
+  height: var(--app-control-height);
+  min-height: var(--app-control-height);
 }
 
 /// Outlined-кнопка: при наведении меняется только рамка на primary.

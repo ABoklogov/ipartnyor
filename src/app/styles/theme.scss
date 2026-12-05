@@ -84,6 +84,9 @@ $primary-scale: (
 );
 
 :root {
+  /* Единая высота кнопок и полей ввода: 45px при базовом 1rem = 14px. */
+  --app-control-height: 3.2143rem;
+
   // Base palette
   --color-base-00: #{$color-base-00};
   --color-base-01: #{$color-base-01};

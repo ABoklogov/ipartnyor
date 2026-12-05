@@ -71,7 +71,7 @@ function isActive(name: string): boolean {
   align-items: center;
   justify-content: center;
   gap: 0.15rem;
-  height: 2.75rem;
+  height: var(--app-control-height);
   padding: 0.1rem 0.25rem;
   color: var(--color-text-02);
   font-size: 0.8rem;

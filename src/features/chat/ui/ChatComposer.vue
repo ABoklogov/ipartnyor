@@ -23,7 +23,7 @@
         class="chat-composer__send"
         icon="pi pi-send"
         label="Отправить вопрос"
-        size="2.75rem"
+        size="var(--app-control-height)"
         :disabled="!canSend"
       />
     </div>
@@ -88,7 +88,7 @@ function onSubmit(): void {
 
 .chat-composer__input {
   flex: 1;
-  min-height: 2.75rem;
+  min-height: var(--app-control-height);
   max-height: 8rem;
   padding: 0.7rem 3.25rem 0.7rem 0.9rem;
   color: var(--color-text-01);

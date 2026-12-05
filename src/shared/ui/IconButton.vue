@@ -32,7 +32,7 @@ withDefaults(
     hoverColor?: string
   }>(),
   {
-    size: '2rem',
+    size: 'var(--app-control-height)',
     color: 'var(--color-text-01)',
     hoverColor: 'var(--color-primary)',
   },

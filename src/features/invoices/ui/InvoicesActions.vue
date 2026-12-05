@@ -95,8 +95,8 @@ function onFileChange(event: Event): void {
 .invoices-actions__action {
   --p-button-padding-y: 0.5rem;
 
-  height: 2.75rem;
-  min-height: 2.75rem;
+  height: var(--app-control-height);
+  min-height: var(--app-control-height);
 }
 
 .invoices-actions__action--outlined {
@@ -118,8 +118,8 @@ function onFileChange(event: Event): void {
 
 @media (max-width: 768px) {
   .invoices-actions__action {
-    width: 2.75rem;
-    min-width: 2.75rem;
+    width: var(--app-control-height);
+    min-width: var(--app-control-height);
     padding-inline: 0;
 
     :deep(.p-button-label) {

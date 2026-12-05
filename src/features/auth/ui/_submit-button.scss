@@ -5,8 +5,8 @@
   --p-button-padding-x: 3rem;
 
   position: relative;
-  height: 2.75rem;
-  min-height: 2.75rem;
+  height: var(--app-control-height);
+  min-height: var(--app-control-height);
   margin-top: $margin-top;
 
   /* Стрелка справа: абсолютно позиционируем только обычную иконку. */

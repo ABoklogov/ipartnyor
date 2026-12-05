@@ -135,7 +135,7 @@ const logout = useLogout()
   /* Мобильная версия: сайдбар скрыт, навигация — в нижних табах. */
   @media (max-width: 768px) {
     /* Ровно высота нижних табов; остальной отступ даёт PageContainer. */
-    padding-bottom: calc(2.75rem + 1px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--app-control-height) + 1px + env(safe-area-inset-bottom));
 
     &__sidebar {
       display: none;
