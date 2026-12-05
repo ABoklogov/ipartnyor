@@ -42,6 +42,7 @@ defineProps<{
 
   &--user {
     align-self: flex-end;
+    width: 100%;
     align-items: flex-end;
   }
 
@@ -59,7 +60,7 @@ defineProps<{
     max-width: 80%;
     color: #fff;
     background: var(--color-primary);
-    border-radius: 1rem 1rem 0.25rem 1rem;
+    border-radius: 1rem 1rem 0 1rem;
   }
 
   &--assistant &__bubble {
@@ -67,7 +68,7 @@ defineProps<{
     /* Чуть светлее фона окна, иначе пузырь сливается с ним. */
     background: var(--color-base-05);
     border: 1px solid var(--color-base-03);
-    border-radius: 0.25rem 1rem 1rem 1rem;
+    border-radius: 0 1rem 1rem 1rem;
   }
 
   &__text {
