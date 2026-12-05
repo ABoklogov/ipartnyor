@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onDeactivated, ref } from 'vue'
 import Button from 'primevue/button'
 import {
   ChatComposer,
@@ -58,10 +58,19 @@ import {
 } from '@/features/chat'
 import { PageContainer } from '@/shared/ui'
 
+defineOptions({
+  name: 'ChatPage',
+})
+
 const { messages, isPending, canSave, send, save, reset } = useChatDialog()
 
 const chatUi = useChatUiStore()
 const isNewDialogVisible = ref(false)
+
+// При уходе на другую вкладку закрываем модалку, чтобы teleport не остался поверх страницы.
+onDeactivated(() => {
+  isNewDialogVisible.value = false
+})
 </script>
 
 <style scoped lang="scss">

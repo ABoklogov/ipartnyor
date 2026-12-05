@@ -18,7 +18,11 @@
         </template>
       </AppHeader>
       <main class="private-layout__content">
-        <router-view />
+        <router-view v-slot="{ Component }">
+          <KeepAlive include="ChatPage">
+            <component :is="Component" />
+          </KeepAlive>
+        </router-view>
       </main>
     </div>
 
