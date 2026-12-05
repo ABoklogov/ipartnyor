@@ -70,10 +70,11 @@ function isActive(name: string): boolean {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  padding: 0.55rem 0.25rem 0.45rem;
+  gap: 0.15rem;
+  height: 2.75rem;
+  padding: 0.1rem 0.25rem;
   color: var(--color-text-02);
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   line-height: 1.1;
   text-align: center;
   text-decoration: none;

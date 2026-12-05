@@ -1,14 +1,8 @@
 @import 'tailwindcss';
 
-/* Базовый размер: 1rem = 14px на десктопе, 12px на мобиле. */
+/* Базовый размер: 1rem = 14px на всех устройствах. */
 html {
   font-size: 14px;
-}
-
-@media (max-width: 768px) {
-  html {
-    font-size: 12px;
-  }
 }
 
 body {

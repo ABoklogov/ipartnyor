@@ -97,7 +97,8 @@ const logout = useLogout()
   &__page-title {
     min-width: 0;
     overflow: hidden;
-    font-size: 1.1rem;
+    /* 16px при базовом 1rem = 14px */
+    font-size: 1.1429rem;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -107,7 +108,8 @@ const logout = useLogout()
     min-width: 0;
     overflow: hidden;
     color: var(--color-text-02);
-    font-size: 0.9rem;
+    /* 14px */
+    font-size: 1rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -120,29 +122,16 @@ const logout = useLogout()
   /* Мобильная версия: сайдбар скрыт, навигация — в нижних табах. */
   @media (max-width: 768px) {
     /* Ровно высота нижних табов; остальной отступ даёт PageContainer. */
-    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(2.75rem + 1px + env(safe-area-inset-bottom));
 
     &__sidebar {
       display: none;
     }
 
-
     &__logout {
       display: inline-flex;
       flex-shrink: 0;
     }
-  }
-}
-
-@media (min-width: 769px) {
-  .private-layout__page-title {
-    /* 16px при базовом 1rem = 14px */
-    font-size: 1.1429rem;
-  }
-
-  .private-layout__user-name {
-    /* 14px */
-    font-size: 1rem;
   }
 }
 </style>
