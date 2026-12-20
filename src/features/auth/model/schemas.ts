@@ -24,6 +24,12 @@ export const registerSchema = z
     email: emailSchema,
     password: passwordSchema,
     confirmPassword: z.string().min(1, 'Повторите пароль'),
+    personalData: z.boolean().refine((value) => value === true, {
+      message: 'Подтвердите согласие на обработку персональных данных',
+    }),
+    offerAgreement: z.boolean().refine((value) => value === true, {
+      message: 'Примите оферту и соглашение о конфиденциальности',
+    }),
   })
   .refine((values) => values.password === values.confirmPassword, {
     message: 'Пароли не совпадают',

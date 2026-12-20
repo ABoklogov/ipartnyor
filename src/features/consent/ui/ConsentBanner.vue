@@ -13,15 +13,22 @@
         </p>
         <p class="consent-banner__text">
           Мы используем технические cookie для работы сайта и, с вашего согласия,
-          аналитические cookie. Для обработки обращений необходимо согласие на обработку
-          персональных данных.
+          аналитические cookie. Для работы аккаунта необходимо согласие на обработку
+          персональных данных; без него сайт недоступен. Отказ от необязательных
+          cookie не ограничивает доступ к сайту.
         </p>
         <div class="consent-banner__links">
           <RouterLink :to="{ name: ROUTE_POLICY_PERSONAL_DATA }">
             Политика обработки ПДн
           </RouterLink>
           <RouterLink :to="{ name: ROUTE_POLICY_COOKIES }">
-            Cookie
+            Использование cookie
+          </RouterLink>
+          <RouterLink :to="{ name: ROUTE_POLICY_OFFER }">
+            Публичная оферта
+          </RouterLink>
+          <RouterLink :to="{ name: ROUTE_POLICY_CONFIDENTIALITY }">
+            Соглашение о конфиденциальности
           </RouterLink>
           <RouterLink :to="{ name: ROUTE_POLICY_CONSENT }">
             Настроить
@@ -32,19 +39,19 @@
       <div class="consent-banner__options">
         <label class="consent-banner__option">
           <Checkbox
+            v-model="personalData"
+            binary
+            input-id="consent-personal"
+          />
+          <span>Согласен на обработку персональных данных <b aria-hidden="true">*</b></span>
+        </label>
+        <label class="consent-banner__option">
+          <Checkbox
             v-model="cookie"
             binary
             input-id="consent-cookie"
           />
           <span>Аналитические cookie</span>
-        </label>
-        <label class="consent-banner__option">
-          <Checkbox
-            v-model="personalData"
-            binary
-            input-id="consent-personal"
-          />
-          <span>Обработка персональных данных <b aria-hidden="true">*</b></span>
         </label>
         <label class="consent-banner__option">
           <Checkbox
@@ -62,12 +69,12 @@
           label="Только необходимые"
           severity="secondary"
           outlined
-          :disabled="isPending"
+          :disabled="!personalData || isPending"
           @click="acceptNecessary"
         />
         <Button
           class="consent-banner__button consent-banner__button--primary"
-          label="Принять"
+          label="Принять все"
           :disabled="!personalData || isPending"
           :loading="isPending"
           @click="acceptSelected"
@@ -83,10 +90,19 @@ import { useQuery } from '@tanstack/vue-query'
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
 import {
+  buildConsentDocuments,
   consentPolicyQueryOptions,
   consentStatusQueryOptions,
+  isConsentOutdated,
+  legalDocumentsQueryOptions,
 } from '@/entities/legal'
-import { ROUTE_POLICY_COOKIES, ROUTE_POLICY_CONSENT, ROUTE_POLICY_PERSONAL_DATA } from '@/shared/config'
+import {
+  ROUTE_POLICY_CONFIDENTIALITY,
+  ROUTE_POLICY_CONSENT,
+  ROUTE_POLICY_COOKIES,
+  ROUTE_POLICY_OFFER,
+  ROUTE_POLICY_PERSONAL_DATA,
+} from '@/shared/config'
 import { useAcceptConsentMutation } from '../model/use-consent'
 
 const cookie = ref(false)
@@ -96,20 +112,34 @@ const dismissed = ref(false)
 
 const { data: status, isSuccess: statusReady } = useQuery(consentStatusQueryOptions())
 const { data: policy, isSuccess: policyReady } = useQuery(consentPolicyQueryOptions())
+const { data: legalDocuments, isSuccess: legalReady } = useQuery(legalDocumentsQueryOptions())
 const { mutateAsync: acceptConsent, isPending } = useAcceptConsentMutation()
 
+const documentVersions = computed(() => {
+  const versions = buildConsentDocuments(legalDocuments.value?.documents)
+  if (policy.value?.version) versions.policy = policy.value.version
+  return versions
+})
+
 const isVisible = computed(() => {
-  if (dismissed.value || !statusReady.value || !policyReady.value) return false
-  if (!policy.value) return false
-  if (!status.value?.status?.personalData) return true
-  return status.value.policyVersion !== policy.value.version
+  if (
+    dismissed.value
+    || !statusReady.value
+    || !policyReady.value
+    || !legalReady.value
+    || !policy.value
+  ) {
+    return false
+  }
+
+  return isConsentOutdated(status.value, documentVersions.value, policy.value.version)
 })
 
 function payload(flags: { cookie: boolean; personalData: boolean; marketing: boolean }) {
   return {
     ...flags,
     policyVersion: policy.value?.version ?? '',
-    documents: policy.value ? { policy: policy.value.version } : undefined,
+    documents: documentVersions.value,
     source: 'banner',
   }
 }
@@ -127,12 +157,13 @@ function acceptSelected(): void {
   if (!personalData.value) return
   void submit({
     cookie: cookie.value,
-    personalData: personalData.value,
+    personalData: true,
     marketing: marketing.value,
   })
 }
 
 function acceptNecessary(): void {
+  if (!personalData.value) return
   void submit({ cookie: false, personalData: true, marketing: false })
 }
 </script>
@@ -233,7 +264,7 @@ function acceptNecessary(): void {
 
   @media (max-width: 768px) {
     right: 0.5rem;
-    bottom: calc(2.75rem + 1px + env(safe-area-inset-bottom) + 0.5rem);
+    bottom: calc(var(--app-control-height) + 1px + env(safe-area-inset-bottom) + 0.5rem);
     left: 0.5rem;
 
     &__inner {

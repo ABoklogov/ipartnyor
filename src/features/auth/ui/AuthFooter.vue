@@ -17,6 +17,8 @@
     <span class="auth-form__legal">
       <RouterLink :to="{ name: ROUTE_POLICY_PERSONAL_DATA }">Политика ПДн</RouterLink>
       <RouterLink :to="{ name: ROUTE_POLICY_COOKIES }">Cookie</RouterLink>
+      <RouterLink :to="{ name: ROUTE_POLICY_OFFER }">Оферта</RouterLink>
+      <RouterLink :to="{ name: ROUTE_POLICY_CONFIDENTIALITY }">Конфиденциальность</RouterLink>
       <RouterLink :to="{ name: ROUTE_POLICY_CONSENT }">Согласие</RouterLink>
     </span>
   </div>
@@ -28,8 +30,10 @@ import { useRoute } from 'vue-router'
 import Button from 'primevue/button'
 import { AUTH_FOOTER_LINKS } from '../model/footer-links'
 import {
+  ROUTE_POLICY_CONFIDENTIALITY,
   ROUTE_POLICY_COOKIES,
   ROUTE_POLICY_CONSENT,
+  ROUTE_POLICY_OFFER,
   ROUTE_POLICY_PERSONAL_DATA,
 } from '@/shared/config'
 

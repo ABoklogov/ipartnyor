@@ -8,6 +8,11 @@ export {
 } from './api/legal-api'
 export { legalKeys } from './model/constants'
 export {
+  CONSENT_VERSION_DOCUMENTS,
+  buildConsentDocuments,
+  isConsentOutdated,
+} from './model/consent-documents'
+export {
   consentStatusQueryOptions,
   consentPolicyQueryOptions,
   legalDocumentsQueryOptions,

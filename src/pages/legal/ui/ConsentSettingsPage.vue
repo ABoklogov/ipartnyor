@@ -12,15 +12,30 @@
         сразу и фиксируется в журнале согласий.
       </p>
 
+      <div class="consent-settings__documents">
+        <RouterLink :to="{ name: ROUTE_POLICY_PERSONAL_DATA }">
+          Политика обработки ПДн
+        </RouterLink>
+        <RouterLink :to="{ name: ROUTE_POLICY_COOKIES }">
+          Использование cookie
+        </RouterLink>
+        <RouterLink :to="{ name: ROUTE_POLICY_OFFER }">
+          Публичная оферта
+        </RouterLink>
+        <RouterLink :to="{ name: ROUTE_POLICY_CONFIDENTIALITY }">
+          Соглашение о конфиденциальности
+        </RouterLink>
+      </div>
+
       <div
-        v-if="isLoading"
+        v-if="isLoading || isLegalLoading || isPolicyLoading"
         class="consent-settings__state consent-settings__state--loading"
       >
         <LoadingSpinner label="Загружаем статус согласия" />
       </div>
 
       <p
-        v-else-if="isError"
+        v-else-if="isError || isLegalError || isPolicyError"
         class="consent-settings__state"
       >
         Не удалось загрузить статус согласия. Попробуйте обновить страницу позже.
@@ -42,10 +57,10 @@
         </div>
 
         <p
-          v-if="policyVersionMismatch"
+          v-if="documentsMismatch"
           class="consent-settings__notice"
         >
-          Опубликована новая версия политики. Подтвердите согласие заново.
+          Опубликована новая версия документов. Подтвердите согласие заново.
         </p>
 
         <div class="consent-settings__options">
@@ -91,7 +106,7 @@
           <Button
             class="consent-settings__button consent-settings__button--primary"
             label="Сохранить настройки"
-            :disabled="!personalData || isPending"
+            :disabled="!personalData || !isLegalReady || !isPolicyReady || isPending"
             :loading="isPending"
             @click="save"
           />
@@ -145,8 +160,11 @@ import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
 import { useToast } from 'primevue/usetoast'
 import {
+  buildConsentDocuments,
   consentPolicyQueryOptions,
   consentStatusQueryOptions,
+  isConsentOutdated,
+  legalDocumentsQueryOptions,
 } from '@/entities/legal'
 import {
   useAcceptConsentMutation,
@@ -154,7 +172,9 @@ import {
 } from '@/features/consent'
 import { AppDialog, EmptyState, LoadingSpinner } from '@/shared/ui'
 import {
+  ROUTE_POLICY_CONFIDENTIALITY,
   ROUTE_POLICY_COOKIES,
+  ROUTE_POLICY_OFFER,
   ROUTE_POLICY_PERSONAL_DATA,
 } from '@/shared/config'
 import LegalShell from './LegalShell.vue'
@@ -171,16 +191,33 @@ const {
   isLoading,
   isError,
 } = useQuery(consentStatusQueryOptions())
-const { data: policy } = useQuery(consentPolicyQueryOptions())
+const {
+  data: policy,
+  isLoading: isPolicyLoading,
+  isError: isPolicyError,
+  isSuccess: isPolicyReady,
+} = useQuery(consentPolicyQueryOptions())
+const {
+  data: legalDocuments,
+  isLoading: isLegalLoading,
+  isError: isLegalError,
+  isSuccess: isLegalReady,
+} = useQuery(legalDocumentsQueryOptions())
 const { mutateAsync: acceptConsent, isPending } = useAcceptConsentMutation()
 const { mutateAsync: withdrawConsent, isPending: isWithdrawing } = useWithdrawConsentMutation()
 
+const documentVersions = computed(() => {
+  const versions = buildConsentDocuments(legalDocuments.value?.documents)
+  if (policy.value?.version) versions.policy = policy.value.version
+  return versions
+})
 const hasPersonalConsent = computed(() => Boolean(status.value?.status?.personalData))
-const policyVersionMismatch = computed(() =>
+const documentsMismatch = computed(() =>
   Boolean(
-    status.value?.status?.personalData
+    hasPersonalConsent.value
     && policy.value
-    && status.value.policyVersion !== policy.value.version,
+    && isLegalReady.value
+    && isConsentOutdated(status.value, documentVersions.value, policy.value.version),
   ),
 )
 
@@ -203,7 +240,7 @@ async function save(): Promise<void> {
       personalData: personalData.value,
       marketing: marketing.value,
       policyVersion: policy.value?.version ?? '',
-      documents: policy.value ? { policy: policy.value.version } : undefined,
+      documents: documentVersions.value,
       source: 'settings',
     })
     toast.add({
@@ -270,9 +307,22 @@ async function withdraw(): Promise<void> {
 
   &__lead {
     max-width: 42rem;
-    margin: 0.75rem 0 1.75rem;
+    margin: 0.75rem 0 1.5rem;
     color: var(--color-text-02);
     line-height: 1.5;
+  }
+
+  &__documents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+
+    a {
+      color: var(--color-link);
+      text-underline-offset: 2px;
+    }
   }
 
   &__status {
