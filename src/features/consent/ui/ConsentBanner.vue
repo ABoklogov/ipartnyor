@@ -65,16 +65,8 @@
 
       <div class="consent-banner__actions">
         <Button
-          class="consent-banner__button consent-banner__button--outlined"
-          label="Только необходимые"
-          severity="secondary"
-          outlined
-          :disabled="!personalData || isPending"
-          @click="acceptNecessary"
-        />
-        <Button
           class="consent-banner__button consent-banner__button--primary"
-          label="Принять все"
+          label="Принять"
           :disabled="!personalData || isPending"
           :loading="isPending"
           @click="acceptSelected"
@@ -162,10 +154,6 @@ function acceptSelected(): void {
   })
 }
 
-function acceptNecessary(): void {
-  if (!personalData.value) return
-  void submit({ cookie: false, personalData: true, marketing: false })
-}
 </script>
 
 <style scoped lang="scss">
@@ -251,10 +239,6 @@ function acceptNecessary(): void {
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.5rem;
-  }
-
-  &__button--outlined {
-    @include button.outlined-white;
   }
 
   &__button--primary {
