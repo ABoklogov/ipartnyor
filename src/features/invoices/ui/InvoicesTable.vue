@@ -159,8 +159,9 @@ function onPage(firstValue: number): void {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  height: 48px;
-  padding: 0.5rem 1rem;
+  min-height: 48px;
+  height: auto;
+  padding: 0.25rem 1rem;
   background: var(--color-base-05);
   border-bottom: 1px solid var(--color-base-03);
 }
@@ -180,6 +181,10 @@ function onPage(firstValue: number): void {
   height: 48px;
   padding-block: 0;
   white-space: nowrap;
+}
+
+.invoices-table :deep(.p-datatable-tbody > tr > td) {
+  height: 48px;
 }
 
 .invoices-table :deep(.p-datatable-column-header-content) {
