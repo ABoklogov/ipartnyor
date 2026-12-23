@@ -21,6 +21,9 @@ export const API_ENDPOINTS = {
   pdf: {
     fix: '/pdf/fix',
   },
+  samples: {
+    list: '/samples',
+  },
   legal: {
     consent: '/consent',
     consentPolicy: '/consent/policy',
