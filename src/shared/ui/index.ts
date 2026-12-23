@@ -1,6 +1,7 @@
 // Export shared UI primitives through this public API.
 export { default as FormField } from './FormField.vue'
 export { default as IconButton } from './IconButton.vue'
+export { default as CountBadge } from './CountBadge.vue'
 export { default as LoadingSpinner } from './LoadingSpinner.vue'
 export { default as GlobalSpinner } from './GlobalSpinner.vue'
 export { default as MarkdownText } from './MarkdownText.vue'
