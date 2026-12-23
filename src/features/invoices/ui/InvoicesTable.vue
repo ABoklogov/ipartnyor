@@ -37,11 +37,13 @@
       </template>
 
       <template #empty>
-        <EmptyState
-          compact
-          icon="pi pi-inbox"
-          description="Счетов пока нет"
-        />
+        <div class="invoices-table__empty">
+          <EmptyState
+            compact
+            icon="pi pi-inbox"
+            description="Счетов пока нет"
+          />
+        </div>
       </template>
     </DataTable>
   </div>
@@ -132,7 +134,18 @@ function onPage(firstValue: number): void {
 }
 
 .invoices-table :deep(.p-datatable-table-container) {
+  position: relative;
   @include scrollbar.scrollbar;
+}
+
+.invoices-table__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
 }
 
 .invoices-table :deep(.p-datatable-mask) {

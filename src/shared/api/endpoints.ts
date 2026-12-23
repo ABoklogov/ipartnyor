@@ -24,6 +24,11 @@ export const API_ENDPOINTS = {
   samples: {
     list: '/samples',
   },
+  repairs: {
+    list: '/table/repairs',
+    upload: '/table/repairs/upload',
+    export: '/table/repairs/export.xlsx',
+  },
   legal: {
     consent: '/consent',
     consentPolicy: '/consent/policy',
