@@ -19,7 +19,7 @@
             @click="chooseFile"
           />
           <Button
-            class="pdf-fixer__action pdf-fixer__action--primary"
+            class="pdf-fixer__action pdf-fixer__action--primary app-button--with-icon"
             label="Исправить PDF"
             aria-label="Исправить PDF"
             icon="pi pi-wrench"

@@ -12,7 +12,7 @@
         </div>
 
         <Button
-          class="storage-page__refresh"
+          class="storage-page__refresh app-button--with-icon"
           label="Обновить"
           icon="pi pi-refresh"
           severity="secondary"

@@ -1,7 +1,7 @@
 <template>
   <div class="documents-actions">
     <Button
-      class="documents-actions__action documents-actions__action--outlined"
+      class="documents-actions__action documents-actions__action--outlined app-button--with-icon"
       label="Обновить"
       aria-label="Обновить"
       icon="pi pi-refresh"
@@ -11,7 +11,7 @@
       @click="emit('refresh')"
     />
     <Button
-      class="documents-actions__action documents-actions__action--outlined"
+      class="documents-actions__action documents-actions__action--outlined app-button--with-icon"
       label="Выгрузить в Excel"
       aria-label="Выгрузить в Excel"
       icon="pi pi-file-excel"
@@ -21,7 +21,7 @@
       @click="emit('export')"
     />
     <Button
-      class="documents-actions__action documents-actions__action--outlined"
+      class="documents-actions__action documents-actions__action--outlined app-button--with-icon"
       label="Выбрать файл"
       aria-label="Выбрать файл"
       icon="pi pi-paperclip"
@@ -30,7 +30,7 @@
       @click="chooseFile"
     />
     <Button
-      class="documents-actions__action documents-actions__action--primary"
+      class="documents-actions__action documents-actions__action--primary app-button--with-icon"
       label="Обработать файл"
       aria-label="Обработать файл"
       icon="pi pi-cog"
